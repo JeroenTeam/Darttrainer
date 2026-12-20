@@ -1,6 +1,6 @@
 // Darttraining service worker: zorgt dat de app offline werkt.
 // Verhoog VERSION als je een nieuwe versie van de app online zet.
-const VERSION = 'darttraining-v1';
+const VERSION = 'darttraining-v2';
 const CORE = [
   './',
   './index.html',

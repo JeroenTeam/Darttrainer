@@ -134,8 +134,8 @@ nav button[aria-pressed=true]{background:var(--acc);color:#111}
 </style>
 <div class="band">
 <header class="wrap">
-<h1><button class="home" data-a="view:start" aria-label="Naar de startpagina"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#ffc400"/><circle cx="37" cy="11" r="5" fill="#111"/><circle cx="37" cy="11" r="2.2" fill="#d62d2d"/><g transform="translate(23.5 24.5) rotate(135) translate(-17.5 0) scale(.88)" fill="#111"><path d="M0 0H8" stroke="#111" stroke-width="3" stroke-linecap="round"/><rect x="6" y="-4" width="14" height="8" rx="4"/><path d="M19 0H27" stroke="#111" stroke-width="3.4"/><path d="M24 0L31-10H41L35.5 0L41 10H31Z"/></g></svg><span class="ttl">Dart<span>training</span></span></button></h1>
-<nav aria-label="Weergave"><button data-a="view:home" aria-pressed="true">Wedstrijd</button><button data-a="view:train" aria-pressed="false">Training</button><button data-a="view:stats" aria-pressed="false">Voortgang</button></nav>
+<div class="hl0"><button class="gob" data-a="goback" id="gob" hidden><span aria-hidden="true">←</span> <span id="gobt">Terug</span></button><h1><button class="home" data-a="view:start" aria-label="Naar de startpagina"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#ffc400"/><circle cx="37" cy="11" r="5" fill="#111"/><circle cx="37" cy="11" r="2.2" fill="#d62d2d"/><g transform="translate(23.5 24.5) rotate(135) translate(-17.5 0) scale(.88)" fill="#111"><path d="M0 0H8" stroke="#111" stroke-width="3" stroke-linecap="round"/><rect x="6" y="-4" width="14" height="8" rx="4"/><path d="M19 0H27" stroke="#111" stroke-width="3.4"/><path d="M24 0L31-10H41L35.5 0L41 10H31Z"/></g></svg><span class="ttl">Dart<span>training</span></span></button></h1>
+</div><nav aria-label="Weergave"><button data-a="view:home" aria-pressed="true">Wedstrijd</button><button data-a="view:train" aria-pressed="false">Training</button><button data-a="view:stats" aria-pressed="false">Voortgang</button></nav>
 </header>
 <section class="wrap stage" id="stage">
 <div class="board" id="board"></div>
@@ -370,6 +370,8 @@ tr.pg td{border-top:2px solid var(--line)}
 .rsc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.rsc button{min-height:40px;padding:0 14px;border:1px solid #3a3a3a;border-radius:999px;background:#1c1c1c;color:#eee;font-weight:600;cursor:pointer}.rsc button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#111}
 .rsl{font-size:13px;color:#9a9a9a;font-weight:600;margin:12px 0 0}.rsbox{background:#1c1c1c;border:1px solid #3a2222;border-radius:12px;padding:14px;margin-top:8px}
 .rsgo{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#d62d2d;color:#fff;font-weight:700;cursor:pointer}.rsgo:disabled{opacity:.4;cursor:default}.rsgo.sure{background:#ff4d4d;outline:3px solid #ffb3b3}
+.opp{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin:0 0 14px}.opp div{background:#1c1c1c;border:1px solid #333;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}.opp small{display:block;font-size:12px;color:#8a8a8a}.opp span{font-size:14px;color:#bbb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.opp b{font-size:24px;font-variant-numeric:tabular-nums}.opp .cur{border-color:var(--acc);background:rgba(255,196,0,.1)}.opp .cur b{color:var(--acc)}
+.gob{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid #333;border-radius:999px;color:#eee;font-weight:600;font-size:15px;background:#1a1a1a;margin-right:14px;flex:none}.gob:hover{border-color:#555}.gob:focus-visible{outline:3px solid var(--acc)}.gob.sure{background:#d62d2d;border-color:#d62d2d;color:#fff}.hl0{display:flex;align-items:center;min-width:0}
 .dbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .dbtn button,.upl2{min-height:44px;padding:0 16px;border:1px solid #3a3a3a;border-radius:10px;background:#1c1c1c;color:#f2f2f2;font-weight:600;display:inline-flex;align-items:center;position:relative;overflow:hidden;cursor:pointer}
 .dbtn button:disabled{opacity:.4;cursor:default}.upl2 input{position:absolute;inset:0;opacity:0;cursor:pointer}.upl2:focus-within{outline:3px solid var(--acc)}
@@ -808,7 +810,7 @@ function dblMax(R0,kind,n,v){let mx=0;
  return mx}
 function x01Apply(c,v,bust,da){c.darts+=3;c.da=(c.da||0)+da;
  if(bust){c.turns.push({v:0,bust:true,da});G.msg=(G.pl.length>1?G.pl[G.p]+': bust':'Bust')+', de score blijft '+c.rem+'.'}
- else{c.rem-=v;c.turns.push({v,da})}}
+ else{c.rem-=v;c.turns.push({v,da});if(!isBot(G.pl[G.p]))G.msg=(G.pl.length>1?G.pl[G.p]+': ':'')+v+' gegooid, nog '+c.rem+' over.'}}
 function legF9(turns,done,darts){const f=turns.slice(0,3);if(!f.length)return null;const p=f.reduce((a,t)=>a+Math.max(0,typeof t=='number'?t:t.bust?0:t.v),0);return{p,d:done&&turns.length<=3?darts:3*f.length}}
 function atcHit(t,md,r){if(r.n!=t)return false;if(md=='A')return true;if(t==25)return md=='S'?r.m==1:r.m==2;return r.m==(md=='S'?1:md=='D'?2:3)}
 function scheduleBot(){clearTimeout(botT);if(botBusy||!G||G.phase||G.done||view!='play'||!isBot(G.pl[G.p]))return;botT=setTimeout(botTurn,1100)}
@@ -958,7 +960,7 @@ function renderPlay(){
  $('#stage').classList.add('playing');
  ['.lead','#lineup','#drills','#sync'].forEach(s=>$(s).hidden=true);
  let p=$('#panel');if(!p){p=document.createElement('div');p.id='panel';$('#side').append(p)}
- if(G.done){$('#board').innerHTML=sbHTML();p.innerHTML=finishHTML();return}
+ if(G.done){p.classList.remove('wait');$('#board').innerHTML=sbHTML();p.innerHTML=finishHTML();return}
  const k=G.drill,c=G.P[G.p],t=T[c.i],multi=G.pl.length>1;
  let hl=null,h='',ov=null;
  const M=G.M,mt=isMatch(M);
@@ -1014,7 +1016,8 @@ function renderPlay(){
   const co=checkout(c.rem);
   hl=co?parseDart(co[0]):{n:20,ring:'T'};
   const avg=c.darts?(501-c.rem)/c.darts*3:0,isC=k=='c121',f9=isC?null:legF9(c.turns,c.done,c.darts);
-  h=`<p class="lbl">${isC?`Finish ${c.tgt} · nog ${3-c.tt} ${3-c.tt==1?'beurt':'beurten'} (${(3-c.tt)*3} pijlen)`:'Resterend'}</p><div class="big">${c.rem}</div><p class="sub">${co?'<span class="co">'+co.join(' · ')+'</span>':c.rem>170?'Scoren op de triple 20':'Geen uitgooi in één beurt mogelijk'}</p>${co?`<div class="alts"><span>Andere opties</span>${checkouts(c.rem,5).filter(p=>p.join()!=co.join()).slice(0,3).map(p=>`<b>${p.join(' · ')}</b>`).join('')}</div>`:''}
+  const opp=multi?`<div class="opp" style="--n:${Math.min(4,G.pl.length)}" aria-label="Stand">${G.P.map((pc,i)=>`<div class="${i==G.p?'cur':''}"><span>${esc(G.pl[i])}${!isC&&pc.turns.length?`<small>laatste: ${(t=>t.bust?'bust':t.v)(pc.turns[pc.turns.length-1])}</small>`:''}</span><b>${isC?pc.ok:pc.rem}</b></div>`).join('')}</div>`:'';
+  h=`${opp}<p class="lbl">${isC?`Finish ${c.tgt} · nog ${3-c.tt} ${3-c.tt==1?'beurt':'beurten'} (${(3-c.tt)*3} pijlen)`:multi?'Resterend voor '+esc(G.pl[G.p]):'Resterend'}</p><div class="big">${c.rem}</div><p class="sub">${co?'<span class="co">'+co.join(' · ')+'</span>':c.rem>170?'Scoren op de triple 20':'Geen uitgooi in één beurt mogelijk'}</p>${co?`<div class="alts"><span>Andere opties</span>${checkouts(c.rem,5).filter(p=>p.join()!=co.join()).slice(0,3).map(p=>`<b>${p.join(' · ')}</b>`).join('')}</div>`:''}
   ${isC&&!G.ask&&3-c.tt>=2&&c.rem>50?(()=>{const P=[40,32,36,24,16,20].map(L=>({L,s:c.rem-L})).filter(x=>x.s>=20&&x.s<=140&&!BOGEY.includes(x.s)).slice(0,3);return P.length?`<div class="alts plan2"><span>Veilig in 2 beurten</span>${P.map(x=>`<b>${x.s} gooien → rest ${x.L} (${checkout(x.L).join(' · ')})</b>`).join('')}</div>`:''})():''}
   <div class="stats">${isC?`<div><b>${c.ok}</b>gelukt</div><div><b>${c.best||'–'}</b>hoogste finish</div><div><b>${c.att+1}/${G.M.cfg.n}</b>poging</div>`:`<div><b>${nf(avg)}</b>gemiddelde</div><div><b>${f9?nf(f9.p/f9.d*3):'–'}</b>first 9</div><div><b>${c.darts}</b>pijlen</div>`}</div>`;
   if(G.askD){const q=G.askD;
@@ -1102,7 +1105,7 @@ function finishHTML(){
 function act(a){
  const i=a.indexOf(':'),c=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1);
  if(G&&!G.done&&!botBusy&&isBot(G.pl[G.p])&&/^(hit|miss|n|tt|mul|key|back|ok|q|fin|dd|mk|dh|bu)$/.test(c))return;
- if(c!='stop'&&c!='del'&&c!='pquit'&&c!='pfdel'&&c!='rsgo')sure=null;
+ if(c!='stop'&&c!='del'&&c!='pquit'&&c!='pfdel'&&c!='rsgo'&&c!='goback')sure=null;
  if(c=='info'){openInfo(v);return}
  if(c=='wa'){openWA();return}
  if(c=='wacam'){waStart('cam');return}
@@ -1138,6 +1141,7 @@ function act(a){
  if(c=='pstop'){PROG=null;G=null;show('train');return}
  if(c=='close'){closeInfo();return}
  if(c=='infostart'){closeInfo();act('start:'+v);return}
+ if(c=='goback'){goBack();return}
  if(c=='view'){show(v);return}
  if(c=='home'){G=null;SETUP=null;show('home');return}
  if(c=='start'){if(!DR[v])return;if(needsSetup(v)){SETUP=v;renderSetup()}else start(v);return}
@@ -2155,20 +2159,36 @@ function renderStart(){
 }
 
 /* ---------- navigatie ---------- */
+let HIST=[],NOHIST=false;
+function curTop(){return!$('#startv').hidden?'start':!$('#statsv').hidden?'stats':!$('#trainv').hidden?'train':'home'}
+function updBack(){const b=$('#gob');if(!b)return;b.hidden=curTop()=='start';const s=sure=='back';b.classList.toggle('sure',s);$('#gobt').textContent=s?(G&&!G.done?'Potje stoppen? Tik nogmaals':'Training stoppen? Tik nogmaals'):'Terug'}
+function goBack(){
+ const top=curTop();
+ if(top=='home'){
+  if(G&&!G.done){if(sure!='back'){sure='back';return}sure=null;const k=G.drill;clearTimeout(botT);G=null;SETUP=needsSetup(k)?k:null;show('home');return}
+  if(G){G=null;SETUP=null;show('home');return}
+  if(PROG&&!PROG.end){if(sure!='back'){sure='back';return}sure=null;PROG=null;NOHIST=true;show('train');NOHIST=false;return}
+  if(PROG){PROG=null;NOHIST=true;show('train');NOHIST=false;return}
+  if(SETUP){SETUP=null;renderHome();return}
+ }
+ const prev=HIST.pop()||'start';NOHIST=true;show(prev);NOHIST=false;
+}
 function show(v){
  clearTimeout(botT);closeInfo();
  v=['stats','train','start'].includes(v)?v:'home';
+ {const from=curTop();if(!NOHIST&&from!=v){HIST.push(from);if(HIST.length>30)HIST.shift()}}
  view=v=='home'?(G?'play':'home'):v;
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a=='view:'+(v=='home'&&PROG?'train':v))));
  $('#stage').hidden=v!='home';$('#statsv').hidden=v!='stats';$('#trainv').hidden=v!='train';$('#startv').hidden=v!='start';
  if(v=='start')renderStart();else if(v=='stats'){statP=null;renderStats()}else if(v=='train')renderTrain();else if(G)renderPlay();else if(PROG)renderProgStep();else if(SETUP)renderSetup();else renderHome();
+ updBack();
 }
 function refresh(){if(view=='start')renderStart();else if(view=='stats')renderStats();else if(view=='train')renderTrain();else if(!G&&!PROG&&!SETUP)renderHome()}
 
 $('#modal').addEventListener('click',e=>{if(e.target.id=='modal')closeInfo()});
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const d=f.dataset.f;if(d=='pfsave')pfSubmit(f)});
 document.addEventListener('change',e=>{if(!e.target.matches)return;if(e.target.matches('input[data-ph]'))readPhoto(e.target.files[0]);if(e.target.matches('input[data-wah]')){WA.hand=e.target.value||null}if(e.target.matches('input[data-wav]')){const f=e.target.files[0];if(f)waStart('file',f)}if(e.target.matches('input[data-imp]')){doImport(e.target.files[0]);e.target.value=''}if(e.target.id=='rsel'){RPT.key=e.target.value;openReport()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a);updBack()});
 $('#addf').addEventListener('submit',e=>{e.preventDefault();const i=$('#addn');if(addName(i.value)){i.value='';const n=$('#addn');if(n&&!n.closest('[hidden]'))n.focus()}});
 document.addEventListener('keydown',e=>{
  if(!$('#modal').hidden){if(e.key=='Escape')closeInfo();return}
