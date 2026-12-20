@@ -44,6 +44,7 @@ h1 .home{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12p
 h1 .ttl{color:inherit}
 .logo{width:clamp(38px,5.4vw,48px);height:clamp(38px,5.4vw,48px);flex:none}h1 .home:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:6px}
 #startv{padding-block:24px 60px;color:#f2f2f2;position:relative}
+#kastv,#tourv{padding-block:28px 60px;color:#f2f2f2}#kastv h2,#tourv h2{font-size:clamp(32px,5vw,46px);color:#fff}#kastv h3.sec,#tourv h3.sec{font-size:30px;margin:34px 0 10px;color:#fff}#kastv .kicker,#tourv .kicker{color:#a6a6a6}
 .gear{position:absolute;top:18px;right:20px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #3a3a3a;border-radius:999px;background:#1c1c1c;color:#f2f2f2;font-weight:600}
 .gear:hover{border-color:var(--acc)}.gear svg{width:22px;height:22px}
 @media(max-width:600px){.gear span{display:none}.gear{padding:0 11px}}
@@ -86,9 +87,19 @@ h1 .ttl{color:inherit}
 .ferr{width:100%;color:#ff8c8c}.pfn{color:#8a8a8a!important;font-size:13px!important;margin-top:12px!important}
 .hero{padding:clamp(16px,5vw,48px) 0 clamp(18px,3vw,30px)}
 .hero .hi{color:var(--acc);font-weight:600;font-size:18px;margin:0 0 4px}
-.hero h2{font-size:clamp(44px,8vw,84px);color:#fff}
+.hero h2{font-size:clamp(36px,6vw,64px);color:#fff;letter-spacing:-.02em}
 .resume{margin-top:18px;min-height:52px;padding:0 20px;border:0;border-radius:12px;background:var(--grn);color:#fff;font-size:17px}
 .tiles3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.sbars{display:flex;flex-direction:column;gap:12px}
+.sbar{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:clamp(14px,2.4vw,24px);width:100%;padding:clamp(14px,2vw,20px) clamp(16px,2.4vw,26px);background:#171717;border:1px solid #2a2a2a;border-radius:18px;position:relative;overflow:hidden;transition:border-color .15s,background .15s}
+.sbar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc);transform:scaleY(0);transition:transform .2s}
+.sbar:hover{border-color:#3a3a3a;background:#1c1c1c}.sbar:hover::before,.sbar:focus-visible::before{transform:scaleY(1)}.sbar:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sbi{flex:none;display:grid;place-items:center;width:clamp(52px,7vw,64px);height:clamp(52px,7vw,64px);border-radius:14px;background:#0e0e0e;border:1px solid #262626}.sbi svg{width:72%;height:72%}
+.sbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.sbt b{font-size:clamp(22px,3vw,28px);color:#fff;letter-spacing:-.01em;line-height:1.15}.sbt small{color:#a8a8a8;font-size:15px;line-height:1.35}
+.sbk{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:74px}.sbk b{font-size:26px;color:var(--acc);line-height:1;font-variant-numeric:tabular-nums}.sbk small{color:#8a8a8a;font-size:12px}.sbk i{display:block;width:74px;height:5px;border-radius:9px;background:#2a2a2a;overflow:hidden;margin-top:4px}.sbk em{display:block;height:100%;background:var(--acc)}
+.sbc{flex:none;width:22px;height:22px;color:#555;transition:color .15s,transform .15s}.sbar:hover .sbc{color:var(--acc);transform:translateX(3px)}
+@media(max-width:560px){.sbt small{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sbk{min-width:0}.sbk i,.sbk small{display:none}.sbc{display:none}}
+@media(prefers-reduced-motion:reduce){.sbar,.sbar::before,.sbc{transition:none}}
 .t3{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#1a1a1a;color:#f2f2f2;border:2px solid #2a2a2a;border-radius:22px;padding:24px;min-height:300px;transition:border-color .15s,transform .15s}
 .t3:hover{border-color:var(--acc);transform:translateY(-2px)}
 .t3 svg{width:72px;height:72px;margin-bottom:10px}
@@ -96,9 +107,13 @@ h1 .ttl{color:inherit}
 .t3 p{margin:0;color:#bdbdbd;font-size:16px;max-width:30em}
 @media(max-width:600px){.t3{min-height:0;padding:20px}.t3 svg{width:56px;height:56px}}
 .t3i{margin-top:auto;padding-top:14px;color:var(--acc);font-weight:600;font-size:15px}
-nav{display:flex;gap:6px;background:#1e1e1e;border-radius:12px;padding:4px}
-nav button{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:#cfcfcf;font-weight:600}
-nav button[aria-pressed=true]{background:var(--acc);color:#111}
+nav.hnav{display:flex;gap:8px;position:relative}@media(max-width:600px){header.wrap{flex-wrap:nowrap}header.wrap h1{font-size:clamp(24px,7vw,34px);min-width:0}h1 .home{gap:8px}.logo{width:32px;height:32px}.hl0{min-width:0}.gob{padding:0 10px;margin-right:8px}.gob:not(.sure) #gobt{display:none}.hbtn{width:42px;height:42px}nav.hnav{gap:6px;flex:none}.hmenu{min-width:min(290px,calc(100vw - 24px))}}
+.hbtn{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#1e1e1e;border:1px solid #2e2e2e;color:#e6e6e6}.hbtn svg{width:22px;height:22px}.hbtn:hover{border-color:#555}.hbtn[aria-expanded=true]{color:var(--acc);border-color:var(--acc)}.hbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hmenu button[aria-current=page]{background:#262626}.hmenu button[aria-current=page] b{color:var(--acc)}
+.hmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:290px;background:#1b1b1b;border:1px solid #333;border-radius:14px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:2px}
+.hmenu[hidden]{display:none}.hmenu button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;color:#eee}.hmenu button:hover,.hmenu button:focus-visible{background:#262626}.hmenu button:focus-visible{outline:2px solid var(--acc)}.hmenu svg{width:22px;height:22px;flex:none;color:var(--acc)}.hmenu b{display:block;font-size:16px}.hmenu small{display:block;color:#9a9a9a;font-size:13px;margin-top:2px}
+nav .navset[aria-expanded=true]{color:var(--acc)}
+nav .navset{padding:0;width:44px;display:grid;place-items:center;margin-left:2px;border-left:1px solid #2e2e2e;border-radius:0 9px 9px 0}nav .navset svg{width:22px;height:22px;transition:transform .3s}nav .navset:hover{color:var(--acc)}nav .navset:focus-visible{outline:3px solid var(--acc)}@media(prefers-reduced-motion:reduce){nav .navset svg{transition:none}}
 .stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;padding-block:12px 40px}
 @media(max-width:780px){.stage{grid-template-columns:minmax(0,1fr)}}
 .board svg{display:block;width:100%;max-width:500px;margin-inline:auto}
@@ -135,7 +150,20 @@ nav button[aria-pressed=true]{background:var(--acc);color:#111}
 <div class="band">
 <header class="wrap">
 <div class="hl0"><button class="gob" data-a="goback" id="gob" hidden><span aria-hidden="true">←</span> <span id="gobt">Terug</span></button><h1><button class="home" data-a="view:start" aria-label="Naar de startpagina"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#ffc400"/><circle cx="37" cy="11" r="5" fill="#111"/><circle cx="37" cy="11" r="2.2" fill="#d62d2d"/><g transform="translate(23.5 24.5) rotate(135) translate(-17.5 0) scale(.88)" fill="#111"><path d="M0 0H8" stroke="#111" stroke-width="3" stroke-linecap="round"/><rect x="6" y="-4" width="14" height="8" rx="4"/><path d="M19 0H27" stroke="#111" stroke-width="3.4"/><path d="M24 0L31-10H41L35.5 0L41 10H31Z"/></g></svg><span class="ttl">Dart<span>training</span></span></button></h1>
-</div><nav aria-label="Weergave"><button data-a="view:home" aria-pressed="true">Wedstrijd</button><button data-a="view:train" aria-pressed="false">Training</button><button data-a="view:stats" aria-pressed="false">Voortgang</button></nav>
+</div><nav class="hnav" aria-label="Menu">
+<button class="hbtn" id="pmb" data-a="pmenu" aria-label="Profiel en instellingen" aria-haspopup="true" aria-expanded="false" aria-controls="pmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21a8 8 0 0 1 16 0z" fill="currentColor"/></svg></button>
+<div class="hmenu" id="pmenu" role="menu" hidden>
+<button role="menuitem" data-a="prof"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21a8 8 0 0 1 16 0z" fill="currentColor"/></svg><span><b>Profiel</b><small>Spelersprofielen en hoofdprofiel</small></span></button>
+<button role="menuitem" data-a="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.2 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span><b>Instellingen</b><small>Robot, worpanalyse en gegevens</small></span></button>
+</div>
+<button class="hbtn" id="hmb" data-a="menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="hmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+<div class="hmenu" id="hmenu" role="menu" hidden>
+<button role="menuitem" data-a="view:train"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 13h3M8 17h3M14 13h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Training</b><small>Trainingen en weekschema</small></span></button>
+<button role="menuitem" data-a="view:home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg><span><b>Wedstrijd</b><small>501, 121, Tactics en meer</small></span></button>
+<button role="menuitem" data-a="view:tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h5v5h5M4 19h5v-5h5M14 10v4h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Toernooi</b><small>Knock-out tegen tegenstanders op jouw niveau</small></span></button>
+<button role="menuitem" data-a="view:stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Voortgang</b><small>Resultaten, rapporten en advies</small></span></button>
+<button role="menuitem" data-a="view:kast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H4a3 3 0 0 0 3 5M17 5h3a3 3 0 0 1-3 5M10 15h4l1 4H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Prijzenkast</b><small>Je trofeeën en doelen</small></span></button>
+</div></nav>
 </header>
 <section class="wrap stage" id="stage">
 <div class="board" id="board"></div>
@@ -372,6 +400,37 @@ tr.pg td{border-top:2px solid var(--line)}
 .rsgo{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#d62d2d;color:#fff;font-weight:700;cursor:pointer}.rsgo:disabled{opacity:.4;cursor:default}.rsgo.sure{background:#ff4d4d;outline:3px solid #ffb3b3}
 .opp{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin:0 0 14px}.opp div{background:#1c1c1c;border:1px solid #333;border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}.opp small{display:block;font-size:12px;color:#8a8a8a}.opp span{font-size:14px;color:#bbb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.opp b{font-size:24px;font-variant-numeric:tabular-nums}.opp .cur{border-color:var(--acc);background:rgba(255,196,0,.1)}.opp .cur b{color:var(--acc)}
 .gob{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid #333;border-radius:999px;color:#eee;font-weight:600;font-size:15px;background:#1a1a1a;margin-right:14px;flex:none}.gob:hover{border-color:#555}.gob:focus-visible{outline:3px solid var(--acc)}.gob.sure{background:#d62d2d;border-color:#d62d2d;color:#fff}.hl0{display:flex;align-items:center;min-width:0}
+.kastb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:18px;width:100%;margin-top:16px;padding:18px 22px;border-radius:18px;background:linear-gradient(135deg,#2a2208,#161616 60%);border:1px solid #4a3c10}.kastb:hover{border-color:var(--acc)}.kastb:focus-visible{outline:3px solid var(--acc)}.kastb svg{width:54px;height:64px;flex:none}.kastb h3{margin:0 0 4px;font-size:22px;color:#fff}.kastb p{margin:0;color:#bbb;font-size:15px}
+.ksum{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px;margin:8px 0 18px}.ksum b{font-size:clamp(44px,7vw,64px);line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}.ksum span{color:#bbb}
+.near{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0 0 26px}.near>div{background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:14px}.near small{display:block;color:#9a9a9a;font-size:13px;margin-bottom:4px}.near p{margin:0 0 10px;font-weight:600;color:#fff}#kastv h2{color:#fff}#kastv .ksum span{color:#bbb}
+.kbar{height:8px;border-radius:99px;background:#2a2a2a;overflow:hidden}.kbar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.shelves{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.shelf{background:#161616;border:1px solid #2c2c2c;border-radius:16px;padding:16px 16px 14px}.shelf h4{color:#fff;margin:0 0 12px;font-size:17px;display:flex;justify-content:space-between;gap:8px}.shelf h4 span{color:#9a9a9a;font-weight:500;font-size:14px}
+.cups{display:flex;gap:6px;align-items:flex-end;padding:0 4px 8px;border-bottom:6px solid #3a2e1a;border-radius:0 0 4px 4px;box-shadow:0 6px 0 -3px #1f180c;min-height:60px;margin-bottom:12px}
+.cup{flex:1;max-width:44px;text-align:center}.cup svg{width:100%;height:auto;display:block}.cup small{display:block;font-size:10px;color:#8a8a8a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cup.on small{color:#ddd}
+.cup.nx svg{filter:drop-shadow(0 0 4px rgba(255,196,0,.35))}
+.goal{font-size:14px;margin:0 0 8px;color:#bbb}.goal b{color:#fff}.goal em{font-style:normal;color:#9a9a9a}
+.tq{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;gap:16px;align-items:center;max-width:min(560px,calc(100vw - 24px));padding:16px 18px;border-radius:18px;background:#1b1606;border:2px solid var(--acc);box-shadow:0 12px 40px rgba(0,0,0,.6);animation:tqin .5s cubic-bezier(.2,1.4,.4,1)}
+.tq svg{width:52px;height:62px;flex:none}.tq b{display:block;color:var(--acc);font-size:13px;letter-spacing:.06em;text-transform:uppercase}.tq p{margin:2px 0 8px;font-weight:700;font-size:17px;color:#fff}.tq .tqb{display:flex;gap:8px}.tq button{min-height:38px;padding:0 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}.tq .y{background:var(--acc);color:#111}.tq .n{background:#2a2a2a;color:#eee}
+@keyframes tqin{from{transform:translate(-50%,30px) scale(.8);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.tq{animation:none}}
+@media(max-width:640px){.tset .mrow{flex-wrap:wrap;gap:8px}.tset .mrow>span{flex:1 1 100%}.tset .seg{flex-wrap:wrap}}
+.tset{background:#161616;border:1px solid #2a2a2a;border-radius:16px;padding:6px 18px;margin:16px 0}
+.tmsg{font-size:18px;font-weight:700;color:var(--acc);margin:12px 0 4px}
+.tnext,.tres{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,#2a2208,#161616 70%);border:1px solid #4a3c10;border-radius:18px;padding:18px 22px;margin:16px 0 22px}
+.tnext h3,.tres h3{margin:2px 0 4px;font-size:clamp(22px,3vw,30px);color:#fff}.tnext p,.tres p{margin:0;color:#bbb}.tml{margin:0;color:var(--acc);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.tres{justify-content:flex-start}.tres svg{width:80px;height:96px;flex:none}.tres .btns{margin-top:14px}
+.brk{display:grid;grid-template-columns:repeat(var(--r),minmax(200px,1fr));gap:18px;min-width:calc(var(--r) * 210px);padding-bottom:8px}
+.tcol{display:flex;flex-direction:column}.tch{margin:0 0 10px;color:#9a9a9a;font-weight:600;font-size:14px}.tms{display:flex;flex-direction:column;justify-content:space-around;gap:10px;flex:1}
+.tm{background:#171717;border:1px solid #2a2a2a;border-radius:12px;overflow:hidden}.tm.mine{border-color:var(--acc)}.tm.tbd{opacity:.45}.tm .tml{padding:8px 12px 0}
+.tm+.tm{margin-top:0}.tcol>.tm{margin-top:16px}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:14px;color:#ddd}.tr+.tr{border-top:1px solid #242424}
+.tr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr small{display:block;color:#7a7a7a;font-size:11px}.tr b{font-variant-numeric:tabular-nums;font-size:16px}
+.tr.me span{color:var(--acc);font-weight:700}.tr.w{color:#fff;font-weight:600}.tr.w b{color:var(--acc)}.tr.l{opacity:.5}
+.thist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}.thist li{display:flex;gap:14px;align-items:center;background:#171717;border:1px solid #2a2a2a;border-radius:12px;padding:10px 14px}.thist b{display:block;color:#fff}.thist small{color:#9a9a9a}
+.tp{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:800;background:#262626;color:#bbb}.tp.p1{background:#ffc400;color:#111}.tp.p2{background:#c9d1d9;color:#111}.tp.p3{background:#cd7f32;color:#111}
+.tcups{display:flex;flex-wrap:wrap;gap:14px;padding:12px 14px 10px;background:#161616;border:1px solid #2c2c2c;border-radius:16px;margin-bottom:26px;border-bottom:6px solid #3a2e1a}
+.tcup{width:78px;text-align:center}.tcup svg{width:54px;height:64px}.tcup b{display:block;color:#fff;font-size:14px}.tcup small{display:block;color:#8a8a8a;font-size:11px;line-height:1.3}
 .dbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .dbtn button,.upl2{min-height:44px;padding:0 16px;border:1px solid #3a3a3a;border-radius:10px;background:#1c1c1c;color:#f2f2f2;font-weight:600;display:inline-flex;align-items:center;position:relative;overflow:hidden;cursor:pointer}
 .dbtn button:disabled{opacity:.4;cursor:default}.upl2 input{position:absolute;inset:0;opacity:0;cursor:pointer}.upl2:focus-within{outline:3px solid var(--acc)}
@@ -486,6 +545,8 @@ tr.pg td{border-top:2px solid var(--line)}
 <main class="wrap" id="statsv" hidden></main>
 <main class="wrap" id="startv" hidden></main>
 <main class="wrap" id="trainv" hidden></main>
+<main class="wrap" id="kastv" hidden></main>
+<main class="wrap" id="tourv" hidden></main>
 <div class="modal" id="modal" hidden></div>
 
 <script>
@@ -519,7 +580,9 @@ let CFG={games:1,legs:3,sets:1,bot:60,bd:0,atc:'A',xu:'L',xt:'F',xn:3,xl:3};
 try{const m=JSON.parse(localStorage.getItem(LM));if(m){for(const x in LIM){const v=+m[x];if(v>=LIM[x][0]&&v<=LIM[x][1])CFG[x]=v}if([20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100].includes(+m.bot))CFG.bot=+m.bot;if(['A','S','D','T'].includes(m.atc))CFG.atc=m.atc;if(['S','D','W','M','Y'].includes(m.sp))CFG.sp=m.sp;if(m.waOff===true)CFG.waOff=true;if([5,10,15,20].includes(+m.cn))CFG.cn=+m.cn;if([1,2,3,5,7,10].includes(+m.bl))CFG.bl=+m.bl;if(['last','zero'].includes(m.br))CFG.br=m.br;if(['stay','down','reset'].includes(m.cf))CFG.cf=m.cf;if(['auto','A','S','D','T','U'].includes(m.wf))CFG.wf=m.wf;if(['Beginner','Gemiddeld','Gevorderd'].includes(m.wl))CFG.wl=m.wl;
  if(m.xu){if(['L','S'].includes(m.xu))CFG.xu=m.xu;if(['F','B'].includes(m.xt))CFG.xt=m.xt;const ok=v=>Number.isInteger(+v)&&+v>=1&&+v<=21&&(CFG.xt=='F'?+v<=11:+v%2==1);if(ok(m.xn))CFG.xn=+m.xn;if(ok(m.xl))CFG.xl=+m.xl}
  else if(CFG.sets>1){CFG.xu='S';CFG.xn=CFG.sets;CFG.xl=CFG.legs}else{CFG.xn=CFG.legs}if([0,1,1.5,2,2.5,3,4,5,6,8,10,12,15,20].includes(+m.bd))CFG.bd=+m.bd}}catch(e){}
-try{const m=JSON.parse(localStorage.getItem(LM));if(m&&m.rb&&typeof m.rb=='object'){CFG.rb={};for(const s of['Robot','Robot 2','Robot 3','Robot 4']){const r=m.rb[s];if(r&&BLV.includes(+r.avg)&&DLV.includes(+r.bd)&&+r.lvl>=1&&+r.lvl<=20)CFG.rb[s]={avg:+r.avg,bd:+r.bd,lvl:Math.round(+r.lvl)}}}}catch(e){}
+try{const m=JSON.parse(localStorage.getItem(LM));if(m&&m.rb&&typeof m.rb=='object'){CFG.rb={};for(const s of['Robot','Robot 2','Robot 3','Robot 4']){const r=m.rb[s];if(r&&BLV.includes(+r.avg)&&DLV.includes(+r.bd)&&+r.lvl>=1&&+r.lvl<=20)CFG.rb[s]={avg:+r.avg,bd:+r.bd,lvl:Math.round(+r.lvl),auto:r.auto!==false}}}
+ if(m&&m.tro&&typeof m.tro=='object'){CFG.tro={};for(const pid in m.tro){const o=m.tro[pid];if(!o||typeof o!='object')continue;CFG.tro[pid]={};for(const k in o)if(/^[a-z0-9]+:\d$/.test(k)&&isFinite(o[k]))CFG.tro[pid][k]=+o[k]}}
+ if(m&&m.ra&&typeof m.ra=='object'){CFG.ra={};for(const k in m.ra){const v=+m.ra[k];if(Number.isInteger(v)&&Math.abs(v)<=6)CFG.ra[k]=v}}}catch(e){}
 const PCOL=['#ffc400','#2f6fd6','#d62d2d','#1d8f4a','#8a4fd1','#e07a1f'];
 const cleanName=n=>String(n||'').replace(/\s+/g,' ').trim().slice(0,16);
 const PF_S=['fn','ln','brand','type','bond','team','div'],cleanS=v=>String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,40);
@@ -668,12 +731,27 @@ function renderLine(){
  $('#lineup .lbl').textContent=LINE.length>1?`${LINE.length} spelers, om de beurt`:'Speler';
 }
 function freeSlot(){return['Robot','Robot 2','Robot 3','Robot 4'].find(s=>!LINE.includes(s))}
-function rbc(s){CFG.rb=CFG.rb||{};return CFG.rb[s]||(CFG.rb[s]={avg:60,bd:0,lvl:10})}
+function rbc(s){CFG.rb=CFG.rb||{};return CFG.rb[s]||(CFG.rb[s]={avg:60,bd:0,lvl:10,auto:true})}
+const AVGK=k=>k=='x01'||k=='c121'||k=='bal';
+function autoInfo(k){
+ const me=human(),XA=S.filter(s=>s.drill=='x01'&&pn(s)==me),X=XA.slice(-30),st=X.length>=3?x01Stats(X):null;
+ const ra=(CFG.ra&&CFG.ra[k])||0,base=st?st.avg:null;
+ let bd=0,bsrc='';const ck=x01Chk(XA.slice(-60));
+ if(ck.a>=10&&ck.b>0){bd=ck.a/ck.b;bsrc='checkout'}
+ else{const D=S.filter(s=>s.drill=='dbl'&&pn(s)==me).slice(-10),hh=D.reduce((a,s)=>a+(s.hits||0),0);if(D.length&&hh){bd=D.length*63/hh;bsrc='dbl'}}
+ const near=(arr,v)=>arr.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
+ const avg=near(BL,Math.max(BL[0],Math.min(BL[BL.length-1],(base??50)+ra*5)));
+ const bdv=bd?near(DL.filter(x=>x>0),bd):0;
+ const l0=Math.round(((base??50)-18)*19/87+1),lvl=Math.max(1,Math.min(20,l0+ra));
+ return{avg,bd:bdv,lvl,n:X.length,base,bsrc,ra}}
+function rbe(n,k){const s=slotOf(n),c=rbc(s);if(c.auto===false)return c;
+ if(G&&G.M&&G.drill==k&&G.pl.includes(n)){G.M.bp=G.M.bp||{};return G.M.bp[s]||(G.M.bp[s]={...c,...autoInfo(k)})}
+ return{...c,...autoInfo(k)}}
 const lvAvg=l=>Math.round(18+(l-1)*87/19);
 const lvTxt=l=>l<=5?'beginner':l<=10?'recreatief':l<=15?'gevorderd':'topniveau';
 const slotOf=n=>'Robot'+((/^Robot( [2-4])?/.exec(n)||[])[1]||'');
-function botDisp(n,k){const s=slotOf(n),c=rbc(s);return k=='x01'||k=='c121'||k=='bal'?`${s} (${c.avg}${c.bd?' · D'+dlab(c.bd):''})`:`${s} (niv. ${c.lvl})`}
-function botParams(n,k){const c=rbc(slotOf(n));return k=='x01'||k=='c121'||k=='bal'?{sig:botSig(c.avg,c.bd),dr:c.bd}:{sig:sigmaFor(lvAvg(c.lvl)),dr:0}}
+function botDisp(n,k){const s=slotOf(n),c=rbe(n,k),a=c.auto!==false?'auto · ':'';return AVGK(k)?`${s} (${a}${c.avg}${c.bd?' · D'+dlab(c.bd):''})`:`${s} (${a}niv. ${c.lvl})`}
+function botParams(n,k){const c=rbe(n,k);return k=='x01'||k=='c121'||k=='bal'?{sig:botSig(c.avg,c.bd),dr:c.bd}:{sig:sigmaFor(lvAvg(c.lvl)),dr:0}}
 function addName(n){
  n=String(n).trim().slice(0,16);
  if(!n||LINE.length>=MAXP||LINE.some(l=>l.toLowerCase()==n.toLowerCase()))return false;
@@ -715,7 +793,11 @@ function renderSetup(){
  if(multi)s+=k=='x01'?x01HTML():stepper('games','Potjes om te winnen',`Eerste tot ${CFG.games} ${CFG.games==1?'potje':'potjes'} wint`);
  const bots=LINE.filter(isBot);let rs='';
  bots.forEach(b=>{const c=rbc(b),st=(f,val,dis1,dis2,lab)=>`<div class="step"><button data-a="rb:${b}:${f}:-1"${dis1?' disabled':''} aria-label="Minder">−</button><b>${lab}</b><button data-a="rb:${b}:${f}:1"${dis2?' disabled':''} aria-label="Meer">+</button></div>`;
-  rs+=`<p class="bh">${esc(b)}</p>`+(k=='x01'||k=='c121'||k=='bal'
+  const au=c.auto!==false,ai=au?autoInfo(k):null;
+  const why=ai?(ai.base!=null?`Op basis van je laatste ${ai.n} legs 501 (gem. ${nf(ai.base)})`:'Nog te weinig 501-legs, daarom een gemiddelde start')+(AVGK(k)?(ai.bsrc=='checkout'?', doubles uit je checkout-%':ai.bsrc=='dbl'?', doubles uit je Doubles-trainingen':''):'')+(ai.ra?`. Na je laatste wedstrijden ${ai.ra>0?ai.ra+' '+(ai.ra==1?'stap':'stappen')+' sterker':-ai.ra+' '+(ai.ra==-1?'stap':'stappen')+' zwakker'}`:'')+'.':'';
+  rs+=`<p class="bh">${esc(b)}</p><div class="mrow"><span>Niveau instellen<small>${au?'Past zich aan je resultaten aan: win je, dan wordt hij sterker, verlies je, dan zwakker':'Je stelt het niveau zelf in'}</small></span>${seg('rbm:'+b,[['auto','Automatisch'],['man','Handmatig']],au?'auto':'man')}</div>`+(au
+   ?`<div class="mrow"><span>${AVGK(k)?`Gemiddelde ${ai.avg}${ai.bd?' · 1 op de '+dlab(ai.bd)+' op een double':''}`:`Niveau ${ai.lvl} · ${lvTxt(ai.lvl)}`}<small>${esc(why)}</small></span></div>`
+   :AVGK(k)
    ?`<div class="mrow"><span>Gemiddelde<small>3-pijlgemiddelde over een hele leg 501</small></span>${st('avg',c.avg,c.avg<=BL[0],c.avg>=BL[BL.length-1],c.avg)}</div><div class="mrow"><span>Pijlen per double<small>${c.bd?`Raakt gemiddeld 1 op de ${dlab(c.bd)} pijlen op een double`:`Automatisch: ongeveer 1 op de ${nf(autoDbl(c.avg),1)}`}</small></span>${st('bd',c.bd,c.bd<=0,c.bd>=DL[DL.length-1],c.bd?dlab(c.bd):'auto')}</div>`
    :`<div class="mrow"><span>Niveau<small>1 is het zwakst, 20 het best · ${lvTxt(c.lvl)}</small></span>${st('lvl',c.lvl,c.lvl<=1,c.lvl>=20,c.lvl)}</div>`)});
  p.innerHTML=`<div class="ph"><h2>${DR[k].n}</h2><span>${multi?LINE.length+' spelers':'alleen'}</span></div><div class="prog"><i style="width:0"></i></div>
@@ -740,6 +822,7 @@ function start(k,pl,opt){
 }
 function newGame(k,pl,M){
  G={drill:k,pl,p:M.first,P:pl.map(()=>mk(k)),h:[],entry:'',ask:false,msg:'',ts:Date.now(),M,td:0,mul:'1'};
+ if(k=='x01'&&M.x)G.P.forEach(c=>{c.rem=M.x.st;c.in=!M.x.di});
  if(k=='bal'){G.phase='bull';G.bar=null;G.jok=false;G.outN=0;G.rule=CFG.br||'last'}
  view='play';sure=null;renderPlay();
 }
@@ -757,7 +840,101 @@ function advance(){
 
 /* ---------- robot ---------- */
 const CAL=[[5,107],[5.5,104],[6,100.8],[6.5,97.7],[7,93.8],[7.5,90.5],[8,86.9],[8.5,84.3],[9,80.8],[9.5,78.2],[10,74],[11,68.9],[12,64.4],[13,59.7],[14,56.2],[15,52.2],[16,48.6],[17,46.6],[18,42.9],[19,41.3],[20,38.7],[21,37.1],[22,35],[23,33.4],[24,32.5],[25,31],[26,29.6],[27,28.3],[28,27.4],[29,26.7],[30,25.1],[32,23.9],[34,22.2],[36,20.9],[38,19.5],[40,18.2]];
-const BOTRE=/^Robot( [2-4])?( \(.*\))?$/,isBot=n=>typeof n=='string'&&BOTRE.test(n);
+const TB=new Set(),BOTRE=/^Robot( [2-4])?( \(.*\))?$/,isBot=n=>typeof n=='string'&&(BOTRE.test(n)||TB.has(n));
+/* ---------- toernooi ---------- */
+const LT='darttraining.tour';
+let TS={cur:null,log:[],cfg:{n:8,bo:5,fin:'plus',st:501,di:0,do:1,lvl:'eq',third:1}};
+try{const o=JSON.parse(localStorage.getItem(LT));if(o){if(o.cfg)for(const k in TS.cfg)if(o.cfg[k]!=null)TS.cfg[k]=o.cfg[k];if(Array.isArray(o.log))TS.log=o.log.filter(x=>x&&isFinite(x.place));if(o.cur&&Array.isArray(o.cur.pl)&&Array.isArray(o.cur.rounds))TS.cur=o.cur}}catch(e){}
+function tbSync(){TB.clear();if(TS.cur&&!TS.cur.done)TS.cur.pl.forEach((q,i)=>{if(i!=TS.cur.me)TB.add(q.n)})}
+tbSync();
+function tsave(){try{localStorage.setItem(LT,JSON.stringify(TS))}catch(e){}}
+const rn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const TFN=['Bram','Kees','Ruud','Mark','Sander','Dennis','Niels','Bas','Tim','Rick','Wouter','Erik','Joost','Martijn','Gijs','Thijs','Stefan','Koen','Arjan','Pim','Sven','Lars','Daan','Ronald','Henk','Frank','Johan','Marco','Patrick','Remco','Hugo','Wim','Jasper','Robin','Mike','Kevin','Youri','Ferdi','Barry','Lotte','Sanne','Anouk','Mieke','Fleur','Iris','Esther'];
+const TLN=['de Vries','Jansen','Bakker','Visser','Smit','Meijer','de Boer','Mulder','de Groot','Bos','Vos','Peters','Hendriks','Dekker','Brouwer','de Wit','Dijkstra','Smits','de Graaf','van der Meer','Kok','Jacobs','Willems','van Dijk','Schouten','Hoekstra','Koster','Prins','Huisman','Kuipers','Verbeek','Postma'];
+const TNK=['De Raket','Het Kanon','De Flitser','Tripletje','De Kraai','Dubbeldekker','De Pijlpunt','Het Orakel','Bullbaas','De Sluiper','Stalen Hand','De Molen','Kogel','De Tornado','Zilvervos','De Professor','Rechte Lijn','Koning Treble','De IJsbeer','Precisie'];
+const TLV={easy:['Makkelijker',-8],eq:['Gelijkwaardig',0],hard:['Sterker',8]};
+function tBase(){const b=autoInfo('x01').base;return b==null?50:b}
+function tNew(){
+ const c=TS.cfg,me=human(),n=c.n,used=new Set([me]),pl=[],base=tBase()+(TLV[c.lvl]||TLV.eq)[1];
+ for(let i=0;i<n-1;i++){let nm,g=0;do{nm=pick(TFN)+' '+(Math.random()<.35?`'${pick(TNK)}' `:'')+pick(TLN);g++}while((used.has(nm)||BOTRE.test(nm))&&g<200);used.add(nm);pl.push({n:nm,avg:Math.round(Math.max(20,Math.min(105,base+rn()*7)))})}
+ const mi=Math.floor(Math.random()*n);pl.splice(mi,0,{n:me,me:1,avg:null});
+ const r0=[];for(let i=0;i<n;i+=2)r0.push({a:i,b:i+1,w:null,s:[0,0]});
+ TS.cur={id:Date.now().toString(36),ts:Date.now(),cfg:{...c},me:mi,pl,rounds:[r0],third:null,done:false,place:null,pid:troPid()};
+ tbSync();tsave()}
+const tRN=(T,ri)=>{const m=T.rounds[ri].length*2;return m==2?'Finale':m==4?'Halve finale':m==8?'Kwartfinale':'Laatste '+m};
+const tBo=(T,ri)=>T.rounds[ri].length==1&&T.cfg.fin=='plus'?T.cfg.bo+2:T.cfg.bo;
+function tSim(T,m,bo){const nd=Math.ceil(bo/2),A=T.pl[m.a],B=T.pl[m.b],st=T.cfg.st;let x=0,y=0,f=Math.random()<.5;
+ while(x<nd&&y<nd){const da=st/A.avg*3*Math.exp(rn()*.22)-(f?1.5:0),db=st/B.avg*3*Math.exp(rn()*.22)-(f?0:1.5);if(da<=db)x++;else y++;f=!f}
+ m.s=[x,y];m.w=x>y?m.a:m.b}
+function tMine(T){if(!T||T.done)return null;const ri=T.rounds.length-1,m=T.rounds[ri].find(q=>q.w==null&&(q.a==T.me||q.b==T.me));if(m)return{m,ri,third:false};
+ if(T.third&&T.third.w==null&&(T.third.a==T.me||T.third.b==T.me))return{m:T.third,ri,third:true};return null}
+function tAdvance(T){
+ for(let g=0;g<12;g++){const ri=T.rounds.length-1,Rd=T.rounds[ri];
+  if(Rd.some(q=>q.w==null&&(q.a==T.me||q.b==T.me)))return;
+  Rd.forEach(q=>{if(q.w==null)tSim(T,q,tBo(T,ri))});
+  if(Rd.length==1){if(T.third&&T.third.w==null){if(T.third.a==T.me||T.third.b==T.me)return;tSim(T,T.third,T.cfg.bo)}tFinish(T);return}
+  if(Rd.length==2&&T.cfg.third){const l=Rd.map(q=>q.w==q.a?q.b:q.a);T.third={a:l[0],b:l[1],w:null,s:[0,0]}}
+  const nx=[];for(let i=0;i<Rd.length;i+=2)nx.push({a:Rd[i].w,b:Rd[i+1].w,w:null,s:[0,0]});T.rounds.push(nx)}}
+function tFinish(T){
+ const F=T.rounds[T.rounds.length-1][0],me=T.me;let place=null,lbl='';
+ if(F.w==me){place=1;lbl='Toernooiwinnaar'}else if(F.a==me||F.b==me){place=2;lbl='2e plaats'}
+ else if(T.third&&(T.third.a==me||T.third.b==me)){place=T.third.w==me?3:4;lbl=place+'e plaats'}
+ else if(!T.third&&T.rounds.length>=2&&T.rounds[T.rounds.length-2].some(q=>q.a==me||q.b==me)){place=3;lbl='3e plaats (gedeeld)'}
+ if(place==null){const ri=T.rounds.findIndex(Rd=>Rd.some(q=>(q.a==me||q.b==me)&&q.w!=me));place=T.rounds[ri].length+1;lbl='Uitgeschakeld in de '+tRN(T,ri).toLowerCase()}
+ T.done=true;T.place=place;T.lbl=lbl;T.winner=T.pl[F.w].n;
+ TS.log.push({id:T.id,ts:Date.now(),pid:T.pid,me:T.pl[me].n,n:T.cfg.n,place,lbl,winner:T.winner,cfg:T.cfg});
+ tbSync();tsave();setTimeout(()=>checkTro(),400)}
+function tPlay(){
+ const T=TS.cur,mm=tMine(T);if(!mm)return;const m=mm.m,opp=m.a==T.me?m.b:m.a,O=T.pl[opp],bo=mm.third?T.cfg.bo:tBo(T,mm.ri),c=T.cfg,me=T.pl[T.me].n,bp={};
+ bp[O.n]={sig:botSig(O.avg,0),dr:0};
+ const M={bp,cfg:null,mode:null,txt:`Toernooi · ${mm.third?'Troostfinale':tRN(T,mm.ri)} · best of ${bo} legs`,id:Date.now().toString(36)+'m',L:Math.ceil(bo/2),S:1,legs:[0,0],sets:[0,0],no:1,setNo:1,first:0,over:false,tour:{tid:T.id},x:{st:c.st,di:c.di,do:c.do}};
+ SETUP=null;PROG=null;newGame('x01',[me,O.n],M);show('home')}
+function tMatchDone(M,wn){
+ const T=TS.cur;if(!T||T.id!=M.tour.tid)return;const mm=tMine(T);if(!mm)return;const m=mm.m,meW=wn==T.pl[T.me].n,opp=m.a==T.me?m.b:m.a;
+ m.s=m.a==T.me?[M.legs[0],M.legs[1]]:[M.legs[1],M.legs[0]];m.w=meW?T.me:opp;M.tour.meW=meW;
+ tAdvance(T);tsave()}
+function tFmt(c){return`${c.st}${c.di?' · dubbel in':''} · ${c.do?'dubbel uit':'enkel uit'} · best of ${c.bo}${c.fin=='plus'?` (finale best of ${c.bo+2})`:''}`}
+function tFinBtns(M){
+ const T=TS.cur;
+ if(!M.over)return`<div class="btns"><button class="btn y big2" data-a="next">Volgende leg</button><button class="btn big2" data-a="tourback">Naar het toernooi</button></div>`;
+ let msg='';
+ if(T&&T.id==M.tour.tid){const mm=tMine(T);
+  msg=T.done?(T.place<=3?(T.place==1?'Gefeliciteerd, je hebt het toernooi gewonnen!':`Gefeliciteerd met de ${T.place}e plaats!`):`${T.lbl}. Knap gevochten, volgende keer verder!`):M.tour.meW?(mm?`Door naar de ${mm.third?'troostfinale':tRN(T,mm.ri).toLowerCase()}!`:'Door naar de volgende ronde!'):(mm&&mm.third?'Je speelt nog om de 3e plaats!':'')}
+ return`${msg?`<p class="tmsg">${esc(msg)}</p>`:''}<div class="btns"><button class="btn y big2" data-a="tourback">Naar het toernooi</button></div>`}
+function renderTour(){
+ const T=TS.cur,el=$('#tourv'),c=TS.cfg,mine=n=>TS.log.filter(x=>x.pid==troPid());
+ const hist=mine().slice(-8).reverse();
+ const histH=hist.length?`<h3 class="sec">Eerdere toernooien</h3><ul class="thist">${hist.map(x=>`<li><span class="tp p${Math.min(4,x.place)}">${x.place<=3?x.place+'e':'–'}</span><span><b>${esc(x.lbl)}</b><small>${new Date(x.ts).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'})} · ${x.n} spelers · winnaar ${esc(x.winner)}</small></span></li>`).join('')}</ul>`:'';
+ if(!T){
+  const base=tBase(),row=(l,s,html)=>`<div class="mrow"><span>${l}${s?`<small>${s}</small>`:''}</span>${html}</div>`;
+  el.innerHTML=`<h2>Toernooi</h2><p class="kicker">Speel een knock-outtoernooi tegen fictieve tegenstanders. De app stemt hun niveau af op jouw 501-gemiddelde (nu ${nf(base)}). Jouw wedstrijden speel je zelf, de andere wedstrijden rekent de app uit.</p>
+  <div class="tset">
+  ${row('Aantal deelnemers',`${Math.log2(c.n)} rondes`,seg('tset:n',[[4,'4'],[8,'8'],[16,'16'],[32,'32']],c.n))}
+  ${row('Format per wedstrijd','Aantal legs, wie de meeste wint gaat door',seg('tset:bo',[[3,'Bo3'],[5,'Bo5'],[7,'Bo7'],[9,'Bo9'],[11,'Bo11']],c.bo))}
+  ${row('Finale',c.fin=='plus'?`Best of ${c.bo+2} legs`:`Best of ${c.bo} legs`,seg('tset:fin',[['same','Zelfde format'],['plus','2 legs langer']],c.fin))}
+  ${row('Startscore','',seg('tset:st',[[301,'301'],[501,'501'],[701,'701']],c.st))}
+  ${row('Dubbel in','Je score telt pas vanaf je eerste dubbel',seg('tset:di',[[0,'Nee'],[1,'Ja']],c.di))}
+  ${row('Dubbel uit','Uitgooien met een dubbel of de bull',seg('tset:do',[[1,'Ja'],[0,'Nee']],c.do))}
+  ${row('Tegenstanders',`Rond gemiddelde ${Math.round(base+TLV[c.lvl][1])}, met wat spreiding`,seg('tset:lvl',Object.entries(TLV).map(([k,v])=>[k,v[0]]),c.lvl))}
+  ${row('Troostfinale','Wedstrijd om de 3e plaats',seg('tset:third',[[1,'Ja'],[0,'Nee']],c.third))}
+  </div>
+  <p class="pfn">${c.st==501&&!c.di&&c.do?'Je toernooilegs tellen mee in je 501-statistieken.':'Met deze instellingen tellen je toernooilegs niet mee in je 501-statistieken (alleen 501 zonder dubbel-in en met dubbel-uit telt mee). Je toernooiresultaat telt wel mee in de prijzenkast.'}</p>
+  <div class="btns"><button class="btn y big2" data-a="tnew">Start toernooi</button></div>${histH}`;
+  return}
+ const mm=tMine(T),me=T.me;
+ const box=(q,ri,lab)=>{if(!q)return'';const nm=i=>{const P=T.pl[i];return`<div class="tr${i==me?' me':''}${q.w!=null?(q.w==i?' w':' l'):''}"><span>${esc(P.n)}${P.avg?`<small>gem. ±${P.avg}</small>`:''}</span><b>${q.w!=null?(q.a==i?q.s[0]:q.s[1]):''}</b></div>`};
+  return`<div class="tm${q.a==me||q.b==me?' mine':''}">${lab?`<p class="tml">${lab}</p>`:''}${nm(q.a)}${nm(q.b)}</div>`};
+ const total=Math.log2(T.cfg.n),cols=[];
+ for(let ri=0;ri<total;ri++){const Rd=T.rounds[ri];const cnt=T.cfg.n/Math.pow(2,ri+1);
+  cols.push(`<div class="tcol"><p class="tch">${Rd?tRN(T,ri):(cnt==1?'Finale':cnt==2?'Halve finale':cnt==4?'Kwartfinale':'Laatste '+cnt*2)}</p><div class="tms">${Rd?Rd.map(q=>box(q,ri)).join(''):Array.from({length:cnt},()=>'<div class="tm tbd"><div class="tr"><span>…</span></div><div class="tr"><span>…</span></div></div>').join('')}</div>${ri==total-1&&T.third?box(T.third,ri,'Troostfinale'):''}</div>`)}
+ let head;
+ if(T.done){head=`<div class="tres p${Math.min(4,T.place)}">${T.place<=3?trSvg(TRC[3-T.place]):''}<div><p class="tml">Toernooi afgelopen</p><h3>${esc(T.lbl)}</h3><p>${T.place==1?'Je hebt het toernooi gewonnen. Wat een prestatie!':T.place<=3?'Een plek op het podium en een beker in je prijzenkast!':'Elke wedstrijd is ervaring. Probeer het nog eens!'} Winnaar: ${esc(T.winner)}.</p><div class="btns"><button class="btn y big2" data-a="tdone">Nieuw toernooi</button>${T.place<=3?'<button class="btn big2" data-a="view:kast">Bekijk prijzenkast</button>':''}</div></div></div>`}
+ else if(mm){const opp=T.pl[mm.m.a==me?mm.m.b:mm.m.a],bo=mm.third?T.cfg.bo:tBo(T,mm.ri);
+  head=`<div class="tnext"><div><p class="tml">Jouw volgende wedstrijd · ${mm.third?'Troostfinale':tRN(T,mm.ri)}</p><h3>Tegen ${esc(opp.n)}</h3><p>Gemiddelde rond ${opp.avg} · best of ${bo} legs · ${T.cfg.st}${T.cfg.di?', dubbel in':''}${T.cfg.do?', dubbel uit':', enkel uit'}</p></div><button class="btn y big2" data-a="tplay">Speel wedstrijd</button></div>`}
+ el.innerHTML=`<h2>Toernooi</h2><p class="kicker">${T.cfg.n} spelers · ${esc(tFmt(T.cfg))} · tegenstanders ${TLV[T.cfg.lvl][0].toLowerCase()}</p>${head||''}
+ <div class="scroll"><div class="brk" style="--r:${total}">${cols.join('')}</div></div>
+ ${T.done?'':`<div class="foot"><button data-a="tquit">${sure=='tq'?'Zeker? Het toernooi wordt niet bewaard':'Toernooi opgeven'}</button></div>`}${histH}`}
 const DL=[0,1,1.5,2,2.5,3,4,5,6,8,10,12,15,20],dlab=d=>String(d).replace('.',',');
 const autoCache={};
 function autoDbl(lv){if(autoCache[lv])return autoCache[lv];const sig=sigmaFor(lv);let h=0,N=8000;for(let i=0;i<N;i++){const r=throwAt({n:16,r:'D'},sig);if(r.n==16&&r.m==2)h++}return autoCache[lv]=N/Math.max(h,1)}
@@ -802,6 +979,12 @@ function x01Aim(rem,left){
  return best?{n:best,r:'S'}:{n:20,r:'T'};
 }
 const onef=r=>r==50||(r>=2&&r<=40&&r%2==0);
+const XF=()=>(G&&G.M&&G.M.x)||{st:501,di:0,do:1};
+const so1=v=>v==50?'Bull':v==25?'25':v>=1&&v<=20?String(v):v<=40&&v%2==0?'D'+v/2:v<=60&&v%3==0?'T'+v/3:null;
+const SOV=[60,57,54,51,50,48,45,42,40,39,38,36,34,33,32,30,28,27,26,25,24,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1];
+function soCo(r){if(r<=0||r>180)return null;if(so1(r))return[so1(r)];for(const a of SOV)if(r-a>0&&so1(r-a))return[so1(a),so1(r-a)];for(const a of SOV)for(const b of SOV)if(r-a-b>0&&so1(r-a-b))return[so1(a),so1(b),so1(r-a-b)];return null}
+const coF=r=>XF().do?checkout(r):soCo(r);
+function soAim(r){if(r==50)return{n:25,r:'B'};if(r==25)return{n:25,r:'O'};if(r<=20)return{n:r,r:'S'};if(r<=40&&r%2==0)return{n:r/2,r:'D'};if(r<=60&&r%3==0)return{n:r/3,r:'T'};if(r>60)return{n:20,r:'T'};return{n:Math.min(20,r-2),r:'S'}}
 const DV=(()=>{const m=new Map([['0_0',[0,0]]]);for(let n=1;n<=20;n++)[[n,0],[2*n,1],[3*n,0]].forEach(([v,d])=>m.set(v+'_'+d,[v,d]));m.set('25_0',[25,0]);m.set('50_1',[50,1]);return[...m.values()]})();
 function dblMax(R0,kind,n,v){let mx=0;
  if(kind=='fin'){const go=(rem,i,c)=>{if(i==n-1){if(onef(rem))mx=Math.max(mx,c+1);return}for(const[x]of DV){const nr=rem-x;if(nr>=2)go(nr,i+1,c+(onef(rem)?1:0))}};go(R0,0,0)}
@@ -837,9 +1020,12 @@ function botTurn(){
    }
   }else{
    snap();let tot=0,rem=cp.rem,fin=0,bust=false,da=0;
-   for(let d=0;d<3;d++){const pre=rem-tot,aim=x01Aim(pre,3-d);if(onef(pre)&&(aim.r=='D'||aim.r=='B'))da++;const r=throwAt(aim,sig,dr);L.push(r.l);const nr=rem-tot-r.v;
-    if(nr==0&&r.m==2){tot+=r.v;fin=d+1;break}
-    if(nr<2){bust=true;break}
+   const XX=k=='x01'?XF():{st:501,di:0,do:1};let inNow=!XX.di||cp.in!==false;
+   for(let d=0;d<3;d++){const pre=rem-tot;
+    if(!inNow){const r=throwAt({n:20,r:'D'},sig,dr);L.push(r.l);if(r.m!=2)continue;inNow=true;cp.in=true;const nr=rem-tot-r.v;if(XX.do?nr<2&&nr!=0:nr<0){bust=true;break}if(nr==0){tot+=r.v;fin=d+1;break}tot+=r.v;continue}
+    const aim=XX.do?x01Aim(pre,3-d):soAim(pre);if(XX.do&&onef(pre)&&(aim.r=='D'||aim.r=='B'))da++;const r=throwAt(aim,sig,dr);L.push(r.l);const nr=rem-tot-r.v;
+    if(XX.do){if(nr==0&&r.m==2){tot+=r.v;fin=d+1;break}if(nr<2){bust=true;break}}
+    else{if(nr==0){tot+=r.v;fin=d+1;break}if(nr<0){bust=true;break}}
     tot+=r.v}
    if(k=='c121'){G.msg='';G.entry='';c121Turn(cp,tot,fin,bust);G.last={name,darts:L,tot:fin||!bust?tot:'bust'};botBusy=false;return advance()}
    G.msg='';G.entry='';
@@ -865,7 +1051,7 @@ function pstat(k,c){
  if(k=='c121')return['rest',c.rem,c.done?`${c.ok} van ${c.att} gelukt`:`finish ${c.tgt} · beurt ${Math.min(c.tt+1,3)}/3 · ${c.ok} gelukt`];
  if(k=='drl'){const cf=G.M.cfg,tg=cf.tg[Math.min(c.i,cf.tg.length-1)];return['raak',(c.darts?nf(c.hits/c.darts*100,0):0)+'%',c.done?`${c.hits} van ${c.darts} raak`:`op ${dtl(tg)} · beurt ${c.i*cf.turns+(c.t||0)+1}/${cf.tg.length*cf.turns}`]}
  if(k=='mrk')return['punten',c.hits,c.done?'klaar':`op ${mtl(MT[Math.floor(c.i/3)])} · beurt ${c.i%3+1}/3`];
- return['resterend',c.rem,`gem. ${nf(c.darts?(501-c.rem)/c.darts*3:0)} · ${c.darts} pijlen`];
+ return['resterend',c.rem,`gem. ${nf(c.darts?(XF().st-c.rem)/c.darts*3:0)} · ${c.darts} pijlen`];
 }
 function tacTable(){
  const c=G.P[G.p],multi=G.pl.length>1;
@@ -883,9 +1069,9 @@ function mrkTable(){
 function tiles(arr){return`<div class="tiles">${arr.map(([l,c,t])=>`<i class="${c}">${t!=null&&t!==''?`<b>${t}</b>`:''}${l}</i>`).join('')}</div>`}
 function colDetail(k,c,cur){
  if(k=='x01'){
-  const co=cur&&!c.done?checkout(c.rem):null;let r=501;
+  const co=cur&&!c.done&&c.in!==false?coF(c.rem):null;let r=XF().st;
   const rows=c.turns.map(t=>{if(!t.bust)r-=t.v;return[t.bust?'bust':t.v,r]}).slice(-8);
-  return`${co?`<div class="co2">${co.join(' · ')}</div>${checkouts(c.rem,5).filter(p=>p.join()!=co.join()).slice(0,2).map(p=>`<div class="co3">of ${p.join(' · ')}</div>`).join('')}`:''}<ol class="chalk">${rows.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('')}</ol>`;
+  return`${co?`<div class="co2">${co.join(' · ')}</div>${(XF().do?checkouts(c.rem,5):[]).filter(p=>p.join()!=co.join()).slice(0,2).map(p=>`<div class="co3">of ${p.join(' · ')}</div>`).join('')}`:''}<ol class="chalk">${rows.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('')}</ol>`;
  }
  if(k=='bal'){const mx=Math.max(CFG.bl||3,c.lives);return`<div class="lives">${Array.from({length:mx},(_,i)=>`<i class="${i<(c.done&&!c.alive?0:c.lives)?'on':''}"></i>`).join('')}${c.joker?'<span>joker</span>':''}</div><ol class="chalk">${c.turns.slice(-7).map(t=>`<li><span>${t.ok?'✓':'✗'}</span><b>${t.v}</b></li>`).join('')}</ol>`}
  if(k=='c121'){const co=cur&&!c.done?checkout(c.rem):null,hs=c.hist.slice(-13);return`${co?`<div class="co2">${co.join(' · ')}</div>${checkouts(c.rem,5).filter(p=>p.join()!=co.join()).slice(0,2).map(p=>`<div class="co3">of ${p.join(' · ')}</div>`).join('')}`:''}${tiles(hs.map(x=>[x.t,x.ok?'ok':'no']).concat(c.done?[]:[[c.tgt,'now']]))}`}
@@ -1013,11 +1199,11 @@ function renderPlay(){
   <div class="mult" role="group" aria-label="Vermenigvuldiger">${[['1','Single'],['2','Double'],['3','Treble']].map(([m,l])=>`<button data-a="mul:${m}" aria-pressed="${G.mul==m}">${l}</button>`).join('')}</div>
   <div class="btns tg" style="--c:5">${TT.map(n=>{const s=st(n);return`<button class="btn b-${s}" data-a="tt:${n}"${n==25&&G.mul=='3'?' disabled':''}>${n==25?(G.mul=='2'?'Bullseye':'Bull'):n}<small>${s=='open'?['nog 3','nog 2','nog 1'][c.marks[n]]:s=='sc'?'scoort':s=='me'?'dicht':'gesloten'}</small></button>`}).join('')}<button class="btn r" data-a="tt:0">Mis</button></div>`;
  }else{
-  const co=checkout(c.rem);
-  hl=co?parseDart(co[0]):{n:20,ring:'T'};
-  const avg=c.darts?(501-c.rem)/c.darts*3:0,isC=k=='c121',f9=isC?null:legF9(c.turns,c.done,c.darts);
+  const co=k=='x01'?(c.in===false?null:coF(c.rem)):checkout(c.rem);
+  hl=co?(parseDart(co[0])||{n:20,ring:'T'}):{n:20,ring:k=='x01'&&c.in===false?'D':'T'};
+  const avg=c.darts?(XF().st-c.rem)/c.darts*3:0,isC=k=='c121',f9=isC?null:legF9(c.turns,c.done,c.darts);
   const opp=multi?`<div class="opp" style="--n:${Math.min(4,G.pl.length)}" aria-label="Stand">${G.P.map((pc,i)=>`<div class="${i==G.p?'cur':''}"><span>${esc(G.pl[i])}${!isC&&pc.turns.length?`<small>laatste: ${(t=>t.bust?'bust':t.v)(pc.turns[pc.turns.length-1])}</small>`:''}</span><b>${isC?pc.ok:pc.rem}</b></div>`).join('')}</div>`:'';
-  h=`${opp}<p class="lbl">${isC?`Finish ${c.tgt} · nog ${3-c.tt} ${3-c.tt==1?'beurt':'beurten'} (${(3-c.tt)*3} pijlen)`:multi?'Resterend voor '+esc(G.pl[G.p]):'Resterend'}</p><div class="big">${c.rem}</div><p class="sub">${co?'<span class="co">'+co.join(' · ')+'</span>':c.rem>170?'Scoren op de triple 20':'Geen uitgooi in één beurt mogelijk'}</p>${co?`<div class="alts"><span>Andere opties</span>${checkouts(c.rem,5).filter(p=>p.join()!=co.join()).slice(0,3).map(p=>`<b>${p.join(' · ')}</b>`).join('')}</div>`:''}
+  h=`${opp}<p class="lbl">${isC?`Finish ${c.tgt} · nog ${3-c.tt} ${3-c.tt==1?'beurt':'beurten'} (${(3-c.tt)*3} pijlen)`:multi?'Resterend voor '+esc(G.pl[G.p]):'Resterend'}</p><div class="big">${c.rem}</div><p class="sub">${k=='x01'&&c.in===false?'Gooi eerst een dubbel om te beginnen (dubbel-in). Voer alleen de punten in die tellen.':co?'<span class="co">'+co.join(' · ')+'</span>':c.rem>170?'Scoren op de triple 20':'Geen uitgooi in één beurt mogelijk'}</p>${co&&(isC||XF().do)?`<div class="alts"><span>Andere opties</span>${checkouts(c.rem,5).filter(p=>p.join()!=co.join()).slice(0,3).map(p=>`<b>${p.join(' · ')}</b>`).join('')}</div>`:''}
   ${isC&&!G.ask&&3-c.tt>=2&&c.rem>50?(()=>{const P=[40,32,36,24,16,20].map(L=>({L,s:c.rem-L})).filter(x=>x.s>=20&&x.s<=140&&!BOGEY.includes(x.s)).slice(0,3);return P.length?`<div class="alts plan2"><span>Veilig in 2 beurten</span>${P.map(x=>`<b>${x.s} gooien → rest ${x.L} (${checkout(x.L).join(' · ')})</b>`).join('')}</div>`:''})():''}
   <div class="stats">${isC?`<div><b>${c.ok}</b>gelukt</div><div><b>${c.best||'–'}</b>hoogste finish</div><div><b>${c.att+1}/${G.M.cfg.n}</b>poging</div>`:`<div><b>${nf(avg)}</b>gemiddelde</div><div><b>${f9?nf(f9.p/f9.d*3):'–'}</b>first 9</div><div><b>${c.darts}</b>pijlen</div>`}</div>`;
   if(G.askD){const q=G.askD;
@@ -1051,7 +1237,7 @@ function endGame(){
   if(k=='c121'){s.score=c.best;s.ok=c.ok;s.att=c.att;s.hist=c.hist.map(x=>x.ok?x.t:-x.t)}
   if(k=='drl'){s.score=c.darts?Math.round(c.hits/c.darts*100):0;s.hits=c.hits;s.per=c.per;s.lbl=G.M.cfg.lbl}
   if(k=='tac'){s.score=c.darts?Math.round(c.hits/c.darts*3*100)/100:0;s.closed=tcl(c);s.pts=c.pts;s.marks=c.hits;if(c.won)s.won=true}
-  if(k=='x01'){s.score=c.darts?Math.round((501-c.rem)/c.darts*3*10)/10:0;if(c.rem)s.rem=c.rem;
+  if(k=='x01'){s.score=c.darts?Math.round((XF().st-c.rem)/c.darts*3*10)/10:0;if(c.rem)s.rem=c.rem;{const X0=XF();if(X0.st!=501||X0.di||!X0.do)s.ns=1}
    s.t=c.turns.map(t=>t.bust?-1:t.v);s.da=c.da||0}
   const prev=best(k,G.pl[i]);
   s.rec=prev!=null&&(DR[k].low?s.score<prev:s.score>prev);
@@ -1071,7 +1257,12 @@ function endGame(){
   if(!isMatch(M))M.over=true;
  }
  const isWU=PROG&&!PROG.end&&PRG.find(x=>x.id==PROG.id).b[PROG.i].wu;
- if(isWU)R.forEach(s=>s.rec=false);else R.filter(s=>!isBot(s.player)).forEach(addSession);
+ G.adj=0;
+ if(n>1&&M.over&&M.tour)tMatchDone(M,G.pl[G.point]);
+ if(n>1&&M.over&&!isWU&&!M.tour){const me=human(),ab=G.pl.filter(p=>isBot(p)&&rbc(slotOf(p)).auto!==false);
+  if(G.pl.includes(me)&&ab.length&&G.point!=null){const w=G.pl[G.point],d=w==me?1:isBot(w)?-1:0;
+   if(d){CFG.ra=CFG.ra||{};const o=CFG.ra[k]||0;CFG.ra[k]=Math.max(-6,Math.min(6,o+d));G.adj=CFG.ra[k]-o;saveCfg()}}}
+ if(isWU)R.forEach(s=>s.rec=false);else{R.filter(s=>!isBot(s.player)&&!s.ns).forEach(addSession);if(G.pl.includes(human()))setTimeout(()=>checkTro(),400)}
  G.done=true;G.result=order;
  if(PROG&&!PROG.end)PROG.res[PROG.i]=R.find(s=>s.player==human())||R[0];
  renderPlay();
@@ -1100,12 +1291,12 @@ function finishHTML(){
   :mt?again.replace('>Opnieuw<','>Nieuwe wedstrijd<'):again;
  return`<div class="ph"><h2>${DR[k].n}</h2><span>${mt?U+' '+M.no:'uitslag'}</span></div><div class="prog"><i style="width:100%"></i></div>
  <p class="lbl">${lbl}</p><div class="big" style="font-size:clamp(52px,8vw,84px)">${big}</div>${stand}
- <ol class="rank">${R.map(s=>`<li><span class="pos">${s.pos}</span><span class="nm">${esc(s.player)}${s.rec?' <em>record</em>':''}</span><span class="res">${short(k,s.score)}</span><small>${esc(detail(s))}</small></li>`).join('')}</ol>${btn}`;
+ <ol class="rank">${R.map(s=>`<li><span class="pos">${s.pos}</span><span class="nm">${esc(s.player)}${s.rec?' <em>record</em>':''}</span><span class="res">${short(k,s.score)}</span><small>${esc(detail(s))}</small></li>`).join('')}</ol>${G.adj?`<p class="sub" style="margin:10px 0 0">De robot wordt voor je volgende wedstrijd ${G.adj>0?'iets sterker':'iets zwakker'} (automatisch niveau).</p>`:''}${M.tour?tFinBtns(M):btn}`;
 }
 function act(a){
  const i=a.indexOf(':'),c=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1);
  if(G&&!G.done&&!botBusy&&isBot(G.pl[G.p])&&/^(hit|miss|n|tt|mul|key|back|ok|q|fin|dd|mk|dh|bu)$/.test(c))return;
- if(c!='stop'&&c!='del'&&c!='pquit'&&c!='pfdel'&&c!='rsgo'&&c!='goback')sure=null;
+ if(c!='stop'&&c!='del'&&c!='pquit'&&c!='pfdel'&&c!='rsgo'&&c!='goback'&&c!='tquit')sure=null;
  if(c=='info'){openInfo(v);return}
  if(c=='wa'){openWA();return}
  if(c=='wacam'){waStart('cam');return}
@@ -1115,12 +1306,13 @@ function act(a){
  if(c=='rper'){if(PER[v]){RPT.per=v;RPT.key=null;openReport()}return}
  if(c=='rpdf'){downloadReport();return}
  if(c=='dexp'){doExport();return}
- if(c=='rsw'){rsW=v;rsMsg='';reSet();return}
- if(c=='rsk'){rsK=v;rsMsg='';reSet();return}
- if(c=='rsgo'){if(!rsList().length&&!rsPlog())return;if(sure=='rs'){sure=null;doReset()}else{sure='rs';rsMsg=''}reSet();return}
+ if(c=='rsw'){rsW=v;rsMsg='';rsRef();return}
+ if(c=='rsk'){rsK=v;rsMsg='';rsRef();return}
+ if(c=='rsgo'){if(!rsList().length&&!rsPlog())return;if(sure=='rs'){sure=null;doReset()}else{sure='rs';rsMsg=''}rsRef();return}
  if(c=='watog'){CFG.waOff=!CFG.waOff;saveCfg();openSettings();refresh();return}
  if(c=='appdl'){doAppDownload();return}
- if(c=='set'){PFE=-1;PFP=null;openSettings();return}
+ if(c=='menu'||c=='pmenu'){const id=c=='menu'?'hmenu':'pmenu',m=$('#'+id),o=m.hidden;hideMenu();m.hidden=!o;$(c=='menu'?'#hmb':'#pmb').setAttribute('aria-expanded',String(o));if(o)m.querySelector('button').focus();return}
+ if(c=='set'||c=='prof'||c=='wamenu'){hideMenu();SETMODE=c=='set'?'set':c=='prof'?'prof':'wa';PFE=-1;PFP=null;openSettings();return}
  if(c=='pfnew'){PFE='new';PFP=null;openSettings();const j=$('#modal input[name=fn]');if(j)j.focus();return}
  if(c=='pfed'){PFE=+v;PFP=null;openSettings();return}
  if(c=='pfcancel'){PFE=-1;PFP=null;openSettings();return}
@@ -1142,7 +1334,15 @@ function act(a){
  if(c=='close'){closeInfo();return}
  if(c=='infostart'){closeInfo();act('start:'+v);return}
  if(c=='goback'){goBack();return}
- if(c=='view'){show(v);return}
+ if(c=='tset'){const[k2,v2]=v.split(':');const num=['n','bo','st','di','do','third'];if(k2 in TS.cfg){TS.cfg[k2]=num.includes(k2)?+v2:v2;tsave()}renderTour();return}
+ if(c=='tnew'){tNew();tAdvance(TS.cur);tsave();renderTour();scrollTo(0,0);return}
+ if(c=='tplay'){tPlay();return}
+ if(c=='tourback'){clearTimeout(botT);G=null;show('tour');return}
+ if(c=='tdone'){TS.cur=null;tbSync();tsave();renderTour();return}
+ if(c=='tquit'){if(sure=='tq'){sure=null;TS.cur=null;tbSync();tsave()}else sure='tq';renderTour();return}
+ if(c=='tqx'){document.querySelectorAll('.tq').forEach(e=>e.remove());return}
+ if(c=='tqgo'){document.querySelectorAll('.tq').forEach(e=>e.remove());show('kast');return}
+ if(c=='view'){hideMenu();show(v);return}
  if(c=='home'){G=null;SETUP=null;show('home');return}
  if(c=='start'){if(!DR[v])return;if(needsSetup(v)){SETUP=v;renderSetup()}else start(v);return}
  if(c=='go'){if(SETUP){const k=SETUP;SETUP=null;start(k)}return}
@@ -1161,11 +1361,12 @@ function act(a){
  if(c=='sel'){const i=LINE.indexOf(v);if(i>=0){if(LINE.length>1)LINE.splice(i,1)}else if(LINE.length<MAXP&&(CFG.profiles.some(p=>p.n==v)||isBot(v)))LINE.push(v);saveLine();rerender();return}
  if(c=='selbot'){const s=freeSlot();if(s&&LINE.length<MAXP){LINE.push(s);saveLine()}rerender();return}
  if(c=='addbot'){const s=freeSlot();if(s&&LINE.length<MAXP){LINE.push(s);saveLine();renderHome()}return}
+ if(c=='rbm'){const[s,m]=v.split(':'),cf=rbc(s);if(m=='man'&&cf.auto!==false){const a=autoInfo(SETUP||'x01');cf.avg=a.avg;cf.bd=a.bd;cf.lvl=a.lvl}cf.auto=m=='auto';saveCfg();rbRefresh();return}
  if(c=='rb'){const[s,f,d]=v.split(':'),cf=rbc(s);
   if(f=='avg'){const i2=Math.max(0,Math.min(BL.length-1,BL.indexOf(cf.avg)+(+d)));cf.avg=BL[i2]??60}
   if(f=='bd'){const i2=Math.max(0,Math.min(DL.length-1,DL.indexOf(cf.bd)+(+d)));cf.bd=DL[i2]??0}
   if(f=='lvl')cf.lvl=Math.max(1,Math.min(20,cf.lvl+(+d)));
-  saveCfg();rerender();return}
+  saveCfg();rbRefresh();return}
  if(c=='sp'){statP=v;renderStats();return}
  if(c=='train'){if(DR[v]){show('home');act('start:'+v)}return}
  if(c=='per'){if(PER[v]){CFG.sp=v;saveCfg();renderStats()}return}
@@ -1173,7 +1374,7 @@ function act(a){
  if(!G||G.done)return;
  const k=G.drill,cp=G.P[G.p];
  if(c=='undo'){undo();return}
- if(c=='stop'){if(sure=='stop'){sure=null;G=null;show('home')}else{sure='stop';renderPlay()}return}
+ if(c=='stop'){if(sure=='stop'){sure=null;const tr=G&&G.M&&G.M.tour;G=null;show(tr?'tour':'home')}else{sure='stop';renderPlay()}return}
  if(k=='atc'&&(c=='hit'||c=='miss')){
   snap();cp.darts++;if(c=='hit'){cp.hits++;cp.i++}
   if(cp.i>=21)cp.done=true;
@@ -1237,7 +1438,8 @@ function act(a){
  }
  if(k=='x01'){
   G.msg='';
-  if(c=='fin'){const n=+v,mx=dblMax(cp.rem,'fin',n);if(!mx){G.msg=`${cp.rem} kun je niet met ${n} ${n==1?'pijl':'pijlen'} uitgooien.`;return renderPlay()}
+  if(c=='fin'&&G.ask&&!XF().do){const n=+v;snap();G.ask=false;cp.darts+=n;cp.turns.push({v:G.pend,da:0});cp.rem=0;cp.done=true;return endGame()}
+  if(c=='fin'){if(!G.ask)return;const n=+v,mx=dblMax(cp.rem,'fin',n);if(!mx){G.msg=`${cp.rem} kun je niet met ${n} ${n==1?'pijl':'pijlen'} uitgooien.`;return renderPlay()}
    snap();G.ask=false;if(mx<=1){cp.darts+=n;cp.da=(cp.da||0)+1;cp.turns.push({v:G.pend,da:1});cp.rem=0;cp.done=true;return endGame()}
    G.askD={fin:n,v:G.pend,mx,min:1};return renderPlay()}
   if(c=='dd'){const q=G.askD,n=+v;if(!q||n<q.min||n>q.mx)return;G.askD=null;
@@ -1290,10 +1492,10 @@ function submit(){
  if(G.entry===''){G.msg='Tik eerst een score in (0 voor een gemiste beurt).';return renderPlay()}
  const v=+G.entry;
  if(v>180||BOGEY.includes(v)){G.msg=`${v} kun je niet met drie pijlen gooien.`;G.entry='';return renderPlay()}
- const left=c.rem-v;
- if(left==0){if(c.rem>170||BOGEY.includes(c.rem)){G.msg=`${c.rem} is niet in één beurt uit te gooien.`;G.entry='';return renderPlay()}snap();G.pend=v;G.ask=true;G.entry='';return renderPlay()}
- const bust=left<2,mx=dblMax(c.rem,bust?'bust':'norm',3,v);
- snap();G.entry='';
+ const left=c.rem-v,XX=XF();
+ if(left==0){if(XX.do?(c.rem>170||BOGEY.includes(c.rem)):c.rem>180){G.msg=`${c.rem} is niet in één beurt uit te gooien.`;G.entry='';return renderPlay()}snap();if(XX.di&&!c.in)c.in=true;G.pend=v;G.ask=true;G.entry='';return renderPlay()}
+ const bust=XX.do?left<2:left<0,mx=XX.do?dblMax(c.rem,bust?'bust':'norm',3,v):0;
+ snap();G.entry='';if(XX.di&&!c.in&&v>0&&!bust)c.in=true;
  if(mx>0){G.askD={bust,v,mx,min:0};return renderPlay()}
  x01Apply(c,v,bust,0);advance();
 }
@@ -1352,7 +1554,7 @@ function renderStats(){
  const rows=[...mine].sort((a,b)=>b.ts-a.ts).slice(0,40).map(s=>{const d=new Date(s.ts);return`<tr><td>${d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})} ${d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</td><td>${DR[s.drill].n}</td><td class="r"><b>${esc(fmt(s.drill,s.score))}</b></td><td>${esc(detail(s))}${s.n>1?` · ${s.win?'<span class="won">gewonnen</span>':'plaats '+esc(s.pos)} van ${esc(s.n)}`:''}</td><td class="r"><button class="del${sure==s.id?' sure':''}" data-a="del:${esc(s.id)}" aria-label="Sessie verwijderen">${sure==s.id?'Verwijderen?':'×'}</button></td></tr>`}).join('');
  el.innerHTML=`${chips}<h2>${tot?`${N.length>1?esc(P)+': ':''}${tot} sessie${tot>1?'s':''} getraind`:'Nog niet getraind'}</h2><p class="kicker">${tot?`${week} deze week.${duel.length?` ${wins} van ${duel.length} potjes samen gewonnen.`:''}${md.length?` ${mw} van ${md.length} wedstrijden gewonnen.`:''} Records, trend en de laatste sessies per oefening.`:'Speel een oefening en je voortgang verschijnt hier.'}</p>
  ${tot?`<div class="rbar"><div><b>Rapport</b><span>Bekijk of download een rapport per sessie, dag, week, maand of jaar van ${esc(human())}.</span></div><button data-a="rpt">Rapport maken</button></div>`:''}${tot?adviceHTML(P):''}${pseg?'<h3 class="sec">Resultaten</h3>'+pseg:''}<div class="cards">${cards}</div>${heat}${ptab}
- ${tot&&SP=='S'?`<h3 class="sec">Laatste sessies</h3><table class="stack"><thead><tr><th>Datum</th><th>Oefening</th><th class="r">Resultaat</th><th>Details</th><th class="r"></th></tr></thead><tbody>${rows}</tbody></table>`:''}`;
+ ${tot&&SP=='S'?`<h3 class="sec">Laatste sessies</h3><table class="stack"><thead><tr><th>Datum</th><th>Oefening</th><th class="r">Resultaat</th><th>Details</th><th class="r"></th></tr></thead><tbody>${rows}</tbody></table>`:''}${S.length||rsMsg?'<div class="rswrap">'+rsHTML()+'</div>':''}`;
 }
 
 /* ---------- trainingsadvies ---------- */
@@ -1360,7 +1562,7 @@ function advice(P){
  const A=[],avg=a=>a.reduce((x,y)=>x+y,0)/a.length,pc=v=>nf(v*100,0)+'%';
  const few=n=>n<3?' (nog weinig sessies, dus een eerste indruk)':'';
  const trend=(k,Ls)=>{if(Ls.length<6)return'';const v=Ls.map(s=>s.score),n=Math.min(5,Math.floor(v.length/2)),a=avg(v.slice(-n)),b=avg(v.slice(-2*n,-n)),d=DR[k].low?b-a:a-b,r=d/Math.max(Math.abs(b),1);
-  return Math.abs(r)<.04?` Je laatste ${n} sessies (${short(k,a)}) liggen gelijk met de ${n} daarvoor.`:` Je laatste ${n} sessies: ${short(k,a)}, daarvoor ${short(k,b)}, dus ${r>0?'stijgend':'dalend'}.`};
+  return Math.abs(r)<.04?` Je laatste ${n} sessies (${short(k,a)}) zijn net zo goed als de ${n} daarvoor: lekker stabiel.`:r>0?` Je gaat vooruit: je laatste ${n} sessies ${short(k,a)}, daarvoor ${short(k,b)}.`:` Je laatste ${n} sessies (${short(k,a)}) zitten even iets onder de ${n} daarvoor (${short(k,b)}). Zo'n dipje hoort bij trainen, en eerdere resultaten laten zien dat je het kunt.`};
  // Doubles
  const D=list('dbl',P).filter(s=>Array.isArray(s.res));
  if(D.length){
@@ -1370,8 +1572,8 @@ function advice(P){
   if(ds.length){
   const srt=[...ds].sort((a,b)=>a.p-b.p),weak=srt.slice(0,3),strong=srt.slice(-2).reverse();
   const lvl=all<.15?'focus':all<.3?'let':'goed';
-  A.push({lvl,go:'dbl',t:'Doubles',f:`Je raakt ${pc(all)} van je pijlen op een double${few(D.length)}. Het minst raak je ${weak.map(d=>`${d.l} (${pc(d.p)})`).join(', ')}. Het best gaan ${strong.map(d=>`${d.l} (${pc(d.p)})`).join(' en ')}.${trend('dbl',D)}`,
-   a:`${lvl=='goed'?'Houd dit vast met 1 à 2 sessies Doubles per week.':'Doe 2 à 3 keer per week een sessie Doubles.'} Gooi na afloop nog een paar extra rondes op ${weak.map(d=>d.l).join(', ')}. Rond de klok op Doubles traint dezelfde vaardigheid op een andere manier.${lvl=='focus'?' Mik op het midden van het vak en neem rustig de tijd per pijl: een herhaalbare worp is belangrijker dan snelheid.':''} Kies bij 501 uitgooien die eindigen op je sterkste double, ${strong[0].l}.`});
+  A.push({lvl,go:'dbl',t:'Doubles',f:`Je raakt ${pc(all)} van je pijlen op een double${few(D.length)}. Je sterkste doubles zijn ${strong.map(d=>`${d.l} (${pc(d.p)})`).join(' en ')}. De meeste winst valt te halen op ${weak.map(d=>`${d.l} (${pc(d.p)})`).join(', ')}.${trend('dbl',D)}`,
+   a:`${lvl=='goed'?'Mooi werk. Houd dit vast met 1 à 2 sessies Doubles per week.':'Met 2 à 3 sessies Doubles per week zie je hier snel vooruitgang.'} Gooi na afloop nog een paar extra rondes op ${weak.map(d=>d.l).join(', ')}. Rond de klok op Doubles traint dezelfde vaardigheid op een andere manier.${lvl=='focus'?' Mik op het midden van het vak en neem rustig de tijd per pijl: een herhaalbare worp is belangrijker dan snelheid.':''} Kies bij 501 uitgooien die eindigen op je sterkste double, ${strong[0].l}.`});
   }
  }
  // 501
@@ -1379,10 +1581,10 @@ function advice(P){
  if(X.length){
   const r=X.slice(-10),a=x01Stats(r).avg,f9=x01F9(r),ck=x01Chk(X.slice(-20)),out=r.filter(s=>!s.rem),dpl=out.length?avg(out.map(s=>s.darts)):null;
   const lvl=a<40?'focus':a<60?'let':'goed';
-  A.push({lvl,go:a<60?'mrk':'dbl',t:'501',f:`Je 3-pijlgemiddelde over de laatste ${r.length} legs is ${nf(a)}${few(X.length)}.${dpl?` Uitgegooide legs kostten je gemiddeld ${nf(dpl,0)} pijlen.`:''}${f9!=null?` Je first 9 gemiddelde is ${nf(f9)}${f9-a>25?', een stuk hoger dan je totaalgemiddelde: je verliest vooral punten en pijlen in de finishfase':''}.`:''}${ck.p!=null&&ck.a>=10?` Je checkout-% is ${nf(ck.p*100,1)}% (${ck.b} van ${ck.a} pijlen op een dubbel)${ck.p<.25?', daar valt de meeste winst te halen met Doubles en Bob\'s 27':''}.`:''}${trend('x01',X)}`,
-   a:a<40?'De meeste winst zit in je scoren. Mik op de 20 en probeer je pijlen dicht bij elkaar te houden. Met 20 t/m Bull train je precies dat. Let op een vaste stand en steeds dezelfde worpbeweging.'
-    :a<60?'Je scoort redelijk. Vaker de treble 20 raken maakt nu het verschil. Train met 20 t/m Bull, en gooi bij een slechte eerste pijl gewoon door op de 20, niet uitwijken naar de 19.'
-    :'Je scoort sterk. De winst zit nu vooral in het uitgooien. Combineer 501 met Doubles en Bob\'s 27, en leer vaste routes voor 2- en 3-pijls finishes, bijvoorbeeld 81 = T19 · D12.'});
+  A.push({lvl,go:a<60?'mrk':'dbl',t:'501',f:`Je 3-pijlgemiddelde over de laatste ${r.length} legs is ${nf(a)}${few(X.length)}.${dpl?` Uitgegooide legs kostten je gemiddeld ${nf(dpl,0)} pijlen.`:''}${f9!=null?` Je first 9 gemiddelde is ${nf(f9)}${f9-a>25?'. Je scoren is dus sterk: met beter uitgooien til je je totaalgemiddelde flink omhoog':''}.`:''}${ck.p!=null&&ck.a>=10?` Je checkout-% is ${nf(ck.p*100,1)}% (${ck.b} van ${ck.a} pijlen op een dubbel)${ck.p<.25?'. Hier ligt je grootste kans om snel te groeien, met Doubles en Bob\'s 27':''}.`:''}${trend('x01',X)}`,
+   a:a<40?'Elke leg is ervaring. Je grootste groeikans zit in het scoren. Mik op de 20 en probeer je pijlen dicht bij elkaar te houden. Met 20 t/m Bull train je precies dat. Let op een vaste stand en steeds dezelfde worpbeweging.'
+    :a<60?'Je scoort al goed. Vaker de treble 20 raken brengt je nu naar een hoger niveau. Train met 20 t/m Bull, en gooi bij een slechte eerste pijl gewoon door op de 20, niet uitwijken naar de 19.'
+    :'Je scoort sterk, knap! De volgende stap zit vooral in het uitgooien. Combineer 501 met Doubles en Bob\'s 27, en leer vaste routes voor 2- en 3-pijls finishes, bijvoorbeeld 81 = T19 · D12.'});
  }
  // Rond de klok
  const am=Object.keys(AML).map(m=>({m,L:list('atc',P,m)})).filter(x=>x.L.length);
@@ -1391,8 +1593,8 @@ function advice(P){
   const rs=am.map(x=>{const r=21/avg(x.L.slice(-10).map(s=>s.darts));return{...x,r,lvl:r<th[x.m][0]?'focus':r<th[x.m][1]?'let':'goed'}});
   const worst=rs.find(x=>x.lvl=='focus')||rs.find(x=>x.lvl=='let');
   A.push({lvl:worst?worst.lvl:'goed',go:'atc',t:'Rond de klok',f:rs.map(x=>`${AML[x.m]}: ${pc(x.r)} raak (${nf(21/x.r,0)} pijlen per ronde)`).join(' · ')+'.',
-   a:worst?`Je ${AML[worst.m].toLowerCase()==='alles'?'trefzekerheid in het algemeen':AML[worst.m].toLowerCase()} kan nog beter. Speel Rond de klok op ${AML[worst.m]} als warming-up. Let vooral op de nummers aan de zijkant van het bord (11, 6, 3, 14): daar wijken de meeste spelers naar links of rechts af.`
-    :'Mooi trefzeker. Maak het moeilijker: speel Rond de klok op Doubles of Triples.'});
+   a:worst?`Je ${AML[worst.m].toLowerCase()==='alles'?'trefzekerheid in het algemeen':AML[worst.m].toLowerCase()} is je volgende stap. Speel Rond de klok op ${AML[worst.m]} als warming-up. Let vooral op de nummers aan de zijkant van het bord (11, 6, 3, 14): daar wijken de meeste spelers naar links of rechts af.`
+    :'Mooi trefzeker, goed bezig! Zoek een nieuwe uitdaging: speel Rond de klok op Doubles of Triples.'});
  }
  // Bob's 27
  const B=list('bobs',P);
@@ -1400,8 +1602,8 @@ function advice(P){
   const r=B.slice(-10),a=avg(r.map(s=>s.score)),done=r.filter(s=>s.done).length/r.length,lost=r.filter(s=>!s.done),reach=lost.length?avg(lost.map(s=>s.reached==25?21:s.reached)):null;
   const lvl=done<.3?'focus':done<.7?'let':'goed';
   A.push({lvl,go:'bobs',t:"Bob's 27",f:`Je gemiddelde eindscore is ${nf(a,0)}. In ${pc(done)} van je spellen haal je de bull${reach?`; val je af, dan gemiddeld rond D${nf(reach,0)}`:''}.${trend('bobs',B)}`,
-   a:lvl=='focus'?'Je valt vaak vroeg af, dus de lage doubles (D1 t/m D8) kosten je de meeste punten. Train die apart met Doubles, en gooi bij Bob\'s 27 rustig: één raak per beurt is al genoeg om door te gaan.'
-    :lvl=='let'?'Je komt vaak ver. Train om ook de middelste doubles (D9 t/m D14) stabiel te raken.':'Sterk. Probeer je eindscore elke week iets te verhogen; boven de 500 is een mooi doel.'});
+   a:lvl=='focus'?'Bob\'s 27 is een pittig spel, dus elke ronde verder is winst. Met de lage doubles (D1 t/m D8) zet je de snelste stappen: train die apart met Doubles, en gooi rustig: één raak per beurt is al genoeg om door te gaan.'
+    :lvl=='let'?'Je komt vaak ver, mooi! Train om ook de middelste doubles (D9 t/m D14) stabiel te raken.':'Sterk. Probeer je eindscore elke week iets te verhogen; boven de 500 is een mooi doel.'});
  }
  // 20 t/m Bull
  const M=list('mrk',P).filter(s=>Array.isArray(s.per));
@@ -1409,38 +1611,45 @@ function advice(P){
   const per=MT.map((t,i)=>avg(M.map(s=>+s.per[i]||0))),pt=avg(M.slice(-10).map(s=>s.score))/21;
   const rel=per.map((v,i)=>({l:mtl(MT[i]),v,r:v/(MT[i]==25?18:27)})),wk=[...rel].sort((a,b)=>a.r-b.r)[0],bs=[...rel].sort((a,b)=>b.r-a.r)[0];
   const lvl=pt<1?'focus':pt<2?'let':'goed';
-  A.push({lvl,go:'mrk',t:'20 t/m Bull',f:`Je scoort gemiddeld ${nf(pt,2)} punten per beurt${few(M.length)}. Je zwakste nummer is de ${wk.l} (gem. ${nf(wk.v,1)} punten), je beste de ${bs.l} (gem. ${nf(bs.v,1)}).${trend('mrk',M)}`,
-   a:`${pt<1?'Werk eerst aan raken in het nummer zelf, singles zijn ook punten. Houd je pijlen in één lijn.':pt<2?'Probeer per beurt minstens één treble of double mee te pakken.':'Ga voor meer trebles: twee per beurt is een sterk doel.'} Besteed extra tijd aan de ${wk.l}.`});
+  A.push({lvl,go:'mrk',t:'20 t/m Bull',f:`Je scoort gemiddeld ${nf(pt,2)} punten per beurt${few(M.length)}. Je beste nummer is de ${bs.l} (gem. ${nf(bs.v,1)} punten). Op de ${wk.l} (gem. ${nf(wk.v,1)}) valt het meeste te winnen.${trend('mrk',M)}`,
+   a:`${pt<1?'Elke pijl in het nummer is een punt, ook singles. Richt je eerst op raken in het nummer zelf. Houd je pijlen in één lijn.':pt<2?'Probeer per beurt minstens één treble of double mee te pakken.':'Ga voor meer trebles: twee per beurt is een sterk doel.'} Een paar extra beurten op de ${wk.l} leveren je snel punten op.`});
  }
  // Tactics
  const C=list('tac',P);
  if(C.length){
   const mpr=avg(C.slice(-10).map(s=>s.score)),lvl=mpr<1.5?'focus':mpr<2.5?'let':'goed';
   A.push({lvl,go:'tac',t:'Tactics',f:`Je gooit gemiddeld ${nf(mpr,2)} markeringen per beurt (MPR)${few(C.length)}.${trend('tac',C)}`,
-   a:mpr<1.5?'Elke treble telt hier drie keer. Oefen eerst de trebles van 20, 19 en 18, en gooi een nummer helemaal dicht voordat je naar het volgende gaat.'
+   a:mpr<1.5?'Hier kun je snel groeien, want elke treble telt drie keer. Oefen eerst de trebles van 20, 19 en 18, en gooi een nummer helemaal dicht voordat je naar het volgende gaat.'
     :mpr<2.5?'Goed niveau. Kies slim: sluit eerst de nummers die je tegenstander al dicht heeft, en scoor daarna op zijn open nummers.':'Sterk niveau. Let op de bull: die is vaak de laatste stap naar de winst. Train hem apart.'});
  }
  // worpanalyse
  const WAs=list('wa',P).filter(s=>s.ts>Date.now()-90*864e5);
  if(WAs.length&&!CFG.waOff){const s=WAs[WAs.length-1],F=Array.isArray(s.f)?s.f:[],prev=WAs.slice(0,-1).reverse().find(x=>(x.view||'side')==(s.view||'side'));
-  A.push({lvl:s.score<60?'focus':s.score<80||F.length?'let':'goed',t:'Worptechniek',f:`Je laatste worpanalyse (${new Date(s.ts).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}, ${s.n} worpen) gaf een techniekscore van ${s.score}/100 (camera ${WAV[s.view||'side']})${prev?`, de vorige keer vanuit dezelfde hoek ${prev.score}/100`:''}. ${F.length?'Aandachtspunten: '+F.map(k=>(WAF[k]||k).toLowerCase()).join(', ')+'.':'Geen aandachtspunten gevonden.'}`,
+  A.push({lvl:s.score<60?'focus':s.score<80||F.length?'let':'goed',t:'Worptechniek',f:`Je laatste worpanalyse (${new Date(s.ts).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}, ${s.n} worpen) gaf een techniekscore van ${s.score}/100 (camera ${WAV[s.view||'side']})${prev?`, de vorige keer vanuit dezelfde hoek ${prev.score}/100`:''}. ${F.length?'Hiermee kun je je worp nog verbeteren: '+F.map(k=>(WAF[k]||k).toLowerCase()).join(', ')+'.':'Niets gevonden om aan te werken, netjes!'}`,
    a:F.length?F.map(k=>WAA[k]).filter(Boolean).join(' '):'Je worp ziet er stabiel uit. Doe over een paar weken nog een analyse om dat zo te houden.'});}
  // frequentie & variatie
  const mine=S.filter(s=>pn(s)==P),now=Date.now(),last28=mine.filter(s=>s.ts>now-28*864e5);
  if(mine.length){
   const days=new Set(last28.map(s=>pkey(s.ts,'D')[0])).size,perw=days/4;
   const unused=VK().filter(k=>!mine.some(s=>s.drill==k&&s.ts>now-30*864e5));
-  A.push({lvl:perw<2?'let':'goed',t:'Trainingsritme',f:`Je hebt de afgelopen 4 weken op ${days} ${days==1?'dag':'dagen'} getraind (ongeveer ${nf(perw,1)} per week).${unused.length?` Niet gespeeld in de laatste 30 dagen: ${unused.map(k=>DR[k].n).join(', ')}.`:''}`,
-   a:perw<2?'Vaker en korter trainen werkt beter dan af en toe lang. Mik op 3 à 4 keer per week een half uur: 5 minuten Rond de klok als warming-up, 15 minuten op je focuspunt en 10 minuten 501.':'Goed ritme. Wissel de spellen af, zodat je scoren, doubles en precisie allemaal aan bod komen.'});
+  A.push({lvl:perw<2?'let':'goed',t:'Trainingsritme',f:`Je hebt de afgelopen 4 weken op ${days} ${days==1?'dag':'dagen'} getraind (ongeveer ${nf(perw,1)} per week).${unused.length?` Leuk om ook eens (weer) te spelen: ${unused.map(k=>DR[k].n).join(', ')}.`:''}`,
+   a:perw<2?'Elke training telt! Vaker en korter trainen werkt nog beter dan af en toe lang. Mik op 3 à 4 keer per week een half uur: 5 minuten Rond de klok als warming-up, 15 minuten op je groeikans en 10 minuten 501.':'Goed ritme, daar plukt je spel de vruchten van. Wissel de spellen af, zodat je scoren, doubles en precisie allemaal aan bod komen.'});
  }
  const ord={focus:0,let:1,goed:2};return A.sort((a,b)=>ord[a.lvl]-ord[b.lvl]);
 }
+function cheer(P){
+ const now=Date.now(),L=S.filter(s=>pn(s)==P&&s.ts>now-30*864e5),rec=L.filter(s=>s.rec).length,days=new Set(L.map(s=>pkey(s.ts,'D')[0])).size;
+ const good=advice(P).filter(a=>a.lvl=='goed').map(a=>a.t);
+ if(rec)return`De afgelopen 30 dagen zette je ${rec} ${rec==1?'nieuw record':'nieuwe records'} neer en trainde je op ${days} ${days==1?'dag':'dagen'}. Mooi werk!`;
+ if(good.length)return`Goed bezig met ${good.slice(0,2).join(' en ')}${days?`, en je trainde de afgelopen 30 dagen op ${days} ${days==1?'dag':'dagen'}`:''}. Hieronder zie je waar je de volgende stap zet.`;
+ if(days)return`Je trainde de afgelopen 30 dagen op ${days} ${days==1?'dag':'dagen'}: elke sessie bouwt aan je vorm. Hieronder zie je waar je de meeste winst pakt.`;
+ return'Elke sessie bouwt aan je vorm. Hieronder zie je waar je de meeste winst pakt.'}
 function adviceHTML(P){
  const A=advice(P);if(!A.length)return'';
- const tag={focus:'Focuspunt',let:'Let op',goed:'Goed bezig'};
+ const tag={focus:'Grootste groeikans',let:'Volgende stap',goed:'Goed bezig'};
  const plan=A.filter(a=>a.go&&a.lvl!='goed').slice(0,3);
- return`<h3 class="sec">Trainingsadvies</h3><p class="kicker" style="margin:0 0 14px">Op basis van je resultaten${P&&names().length>1?' van '+esc(P):''}. Hoe meer je speelt, hoe preciezer het advies.</p>
- ${plan.length?`<div class="plan"><b>Volgende training</b><ol>${plan.map(a=>`<li><span>${DR[a.go].n}</span><small>${a.t==DR[a.go].n?'jouw focuspunt':'voor '+a.t}</small><button data-a="train:${a.go}">Start</button></li>`).join('')}</ol></div>`:''}
+ return`<h3 class="sec">Trainingsadvies</h3><p class="kicker" style="margin:0 0 14px">${esc(cheer(P))} Hoe meer je speelt, hoe preciezer het advies.</p>
+ ${plan.length?`<div class="plan"><b>Volgende training</b><ol>${plan.map(a=>`<li><span>${DR[a.go].n}</span><small>${a.t==DR[a.go].n?'jouw groeikans':'voor '+a.t}</small><button data-a="train:${a.go}">Start</button></li>`).join('')}</ol></div>`:''}
  <div class="adv">${A.map(a=>`<div class="av ${a.lvl}"><span class="tg">${tag[a.lvl]}</span><h4>${esc(a.t)}</h4><p>${esc(a.f)}</p><p class="do"><b>Advies:</b> ${esc(a.a)}</p>${a.go?`<button data-a="train:${a.go}">Train ${DR[a.go].n}</button>`:''}</div>`).join('')}</div>`;
 }
 
@@ -1578,7 +1787,136 @@ const PRG=[
   DT('Alle doubles',nums([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],'D'),1,10,'D1 t/m D20, 1 beurt'),
   DT('Uitgooi-doubles',nums([20,16,12,10,8],'D'),4,10,'D20, D16, D12, D10, D8: 4 beurten'),
   {k:'bobs',min:12,t:"Bob's 27"},
-  {k:'x01',min:6,t:'501: leg 1'},{k:'x01',min:6,t:'501: leg 2'}]}
+  {k:'x01',min:6,t:'501: leg 1'},{k:'x01',min:6,t:'501: leg 2'}]},
+ {id:'s7',cat:'S',n:'Buurnummers rond de 20',lvl:'Beginner',d:'Rond de 20 liggen de 5 en de 1. Leer ze bewust te raken, zodat je ook je misser kunt sturen.',b:[
+  {k:'atc',m:'S',min:10,t:'Rond de klok op singles'},
+  DT('Buurnummers',nums([5,20,1,18,12],'S'),3,8,'Singles 5, 20, 1, 18, 12','3 beurten per nummer. Alleen de single telt.'),
+  {k:'mrk',min:10,t:'20 t/m Bull'}]},
+ {id:'s8',cat:'S',n:'De linkerkant',lvl:'Gemiddeld',d:'De linkerkant van het bord ligt voor de meeste spelers lastig. Met deze training wordt die vertrouwd.',b:[
+  DT('Links: 11, 14, 8, 16, 7',nums([11,14,8,16,7],'S'),4,10,'Singles 11, 14, 8, 16, 7','4 beurten per nummer. Let op je richting: niet te ver naar binnen.'),
+  DT('Linksboven: 9, 12, 5',nums([9,12,5],'S'),4,6,'Singles 9, 12, 5','4 beurten per nummer.'),
+  {k:'atc',m:'S',min:10,t:'Rond de klok op singles'}]},
+ {id:'s9',cat:'S',n:'De rechterkant',lvl:'Gemiddeld',d:'De spiegel van De linkerkant: de nummers aan de rechterkant komen een voor een langs.',b:[
+  DT('Rechts: 6, 13, 10, 15, 2',nums([6,13,10,15,2],'S'),4,10,'Singles 6, 13, 10, 15, 2','4 beurten per nummer. Houd je arm recht naar het doel.'),
+  DT('Rechtsonder: 17, 3, 19',nums([17,3,19],'S'),4,6,'Singles 17, 3, 19','4 beurten per nummer.'),
+  {k:'atc',m:'S',min:10,t:'Rond de klok op singles'}]},
+ {id:'s10',cat:'S',n:'Bull en singles',lvl:'Alle niveaus',d:'Wisselen tussen het midden en de topnummers. Goed voor je focus en je richting.',b:[
+  DT('Bull (25)',[{n:25,r:'S'}],8,6,'Bull 25 of bullseye: 8 beurten','Het groen en het rood tellen allebei.'),
+  DT('Topnummers',nums([20,19,18,17,16,15],'S'),3,9,'Singles 20 t/m 15','3 beurten per nummer.'),
+  DT('Bull (25), ronde 2',[{n:25,r:'S'}],8,6,'Bull 25 of bullseye: nog 8 beurten','Kun je vaker raak gooien dan in ronde 1?'),
+  {k:'mrk',min:10,t:'20 t/m Bull'}]},
+ {id:'s11',cat:'S',n:'Singles-marathon 60',lvl:'Gevorderd',d:'Een uur lang zuivere singles. Ideaal om je worp stabiel en herhaalbaar te maken.',b:[
+  {k:'atc',m:'S',min:12,t:'Rond de klok op singles'},
+  DT('Singles 1 t/m 20',nums([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],'S'),2,15,'Singles 1 t/m 20','2 beurten per nummer.'),
+  DT('Groeperen',nums([20,19,18],'S'),5,9,'Singles 20, 19, 18: 5 beurten','Probeer je drie pijlen zo dicht mogelijk bij elkaar te gooien.'),
+  {k:'atc',m:'S',min:12,t:'Rond de klok op singles, ronde 2',d:'Probeer minder pijlen nodig te hebben dan in ronde 1.'}]},
+ {id:'s12',cat:'S',n:'Rustig ritme',lvl:'Beginner',d:'Weinig wisselen en veel herhalen. Zo bouw je een rustig en vast werpritme op.',b:[
+  DT('Single 20',nums([20],'S'),10,6,'Single 20: 10 beurten','Neem rustig de tijd per pijl.'),
+  DT('Single 19',nums([19],'S'),10,6,'Single 19: 10 beurten'),
+  DT('Single 18',nums([18],'S'),10,6,'Single 18: 10 beurten'),
+  {k:'atc',m:'S',min:10,t:'Rond de klok op singles'}]},
+ {id:'d8',cat:'D',n:'Doubles 1 t/m 10',lvl:'Beginner',d:'De onderste helft van de doubles, rustig opgebouwd. Een goede eerste stap naar uitgooien.',b:[
+  DT('D1 t/m D10',nums([1,2,3,4,5,6,7,8,9,10],'D'),3,12,'D1 t/m D10: 3 beurten','Mik op het midden van het smalle vak.'),
+  {k:'dbl',min:12,t:'Doubles D1 t/m Bull'},
+  {k:'x01',min:6,t:'Afsluiter: een leg 501'}]},
+ {id:'d9',cat:'D',n:'Doubles 11 t/m 20',lvl:'Gemiddeld',d:'De bovenste helft van de doubles, met een leg 501 om het in de praktijk te brengen.',b:[
+  DT('D11 t/m D20',nums([11,12,13,14,15,16,17,18,19,20],'D'),3,12,'D11 t/m D20: 3 beurten'),
+  {k:'dbl',min:12,t:'Doubles D1 t/m Bull'},
+  {k:'x01',min:6,t:'Afsluiter: een leg 501'}]},
+ {id:'d10',cat:'D',n:'Splitsen vanaf de 20',lvl:'Gevorderd',d:'Op 40 (D20) kun je twee keer in de single missen en nog op een double staan: 20 → 10 → 5.',b:[
+  DT('Splitsroute 20',nums([20,10,5],'D'),5,10,'D20, D10, D5: 5 beurten','Mis je D20 in de single 20, dan sta je op 20 (D10).'),
+  {k:'bobs',min:15,t:"Bob's 27"},
+  {k:'x01',min:6,t:'501: leg 1'},{k:'x01',min:6,t:'501: leg 2'}]},
+ {id:'d11',cat:'D',n:'De D12-route',lvl:'Gemiddeld',d:'D12 is na D20 en D16 een van de meest gebruikte finishes. Train hem samen met zijn splitsroute.',b:[
+  {k:'bobs',min:15,t:"Bob's 27"},
+  DT('Splitsroute 12',nums([12,6,3],'D'),4,8,'D12, D6, D3: 4 beurten','Mis je D12 in de single, dan sta je op 12 (D6).'),
+  {k:'dbl',min:12,t:'Doubles D1 t/m Bull'}]},
+ {id:'d12',cat:'D',n:'Doubles snelle 30',lvl:'Alle niveaus',d:'Kort maar krachtig: de populairste doubles, rond de klok en een leg 501.',b:[
+  DT('Topdoubles',nums([20,16,8],'D'),4,9,'D20, D16, D8: 4 beurten'),
+  {k:'atc',m:'D',min:10,t:'Rond de klok op doubles'},
+  {k:'x01',min:6,t:'Afsluiter: een leg 501'}]},
+ {id:'d13',cat:'D',n:'Doubles-marathon 60',lvl:'Gevorderd',d:'Een uur alleen maar doubles. Pittig, maar je checkout-% gaat het merken.',b:[
+  {k:'dbl',min:12,t:'Doubles D1 t/m Bull'},
+  DT('Alle doubles',nums([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],'D'),2,15,'D1 t/m D20: 2 beurten'),
+  {k:'bobs',min:15,t:"Bob's 27"},
+  {k:'dbl',min:12,t:'Doubles D1 t/m Bull, ronde 2',d:'Kun je vaker raak gooien dan in ronde 1?'}]},
+ {id:'t7',cat:'T',n:'T19-specialist',lvl:'Gemiddeld',d:'De T19 is het beste alternatief als de 20 geblokkeerd is. Maak hem net zo vertrouwd.',b:[
+  DT('Treble 19',nums([19],'T'),10,7,'T19: 10 beurten'),
+  DT('T19 en buren',nums([19,3,7],'T'),4,8,'T19, T3, T7: 4 beurten','Ken je buren: zo weet je waar je misser landt.'),
+  {k:'mrk',min:10,t:'20 t/m Bull'},
+  DT('Treble 19, ronde 2',nums([19],'T'),10,7,'T19: nog 10 beurten','Kun je vaker raak gooien dan in ronde 1?')]},
+ {id:'t8',cat:'T',n:'Wisselen tussen 20 en 19',lvl:'Gevorderd',d:'In een wedstrijd wissel je vaak van doel. Train het omschakelen tussen T20 en T19.',b:[
+  DT('T20 en T19',nums([20,19],'T'),6,10,'T20 en T19: 6 beurten per treble'),
+  DT('T20, T19, T18',nums([20,19,18],'T'),4,8,'T20, T19, T18: 4 beurten'),
+  {k:'mrk',min:10,t:'20 t/m Bull'},
+  {k:'x01',min:6,t:'Afsluiter: een leg 501'}]},
+ {id:'t9',cat:'T',n:'Triples onderkant',lvl:'Gevorderd',d:'De onderste helft van het bord met trebles. Lastig, maar goed voor je precisie.',b:[
+  DT('Onder: 17, 3, 19, 7, 16',nums([17,3,19,7,16],'T'),4,12,'T17, T3, T19, T7, T16: 4 beurten'),
+  DT('Rechts: 2, 15, 10, 6, 13',nums([2,15,10,6,13],'T'),3,9,'T2, T15, T10, T6, T13: 3 beurten'),
+  {k:'mrk',min:10,t:'20 t/m Bull'}]},
+ {id:'t10',cat:'T',n:'Treble-ladder',lvl:'Gemiddeld',d:'Van T20 omlaag naar T10, daarna punten scoren en een potje Tactics.',b:[
+  DT('Ladder T20 t/m T10',nums([20,19,18,17,16,15,14,13,12,11,10],'T'),2,14,'T20 t/m T10: 2 beurten'),
+  {k:'mrk',min:10,t:'20 t/m Bull'},
+  {k:'tac',min:12,t:'Tactics'}]},
+ {id:'t11',cat:'T',n:'Kort en krachtig: T20',lvl:'Alle niveaus',d:'Een half uur alles op de 20. Ideaal als je weinig tijd hebt.',b:[
+  DT('Treble 20',nums([20],'T'),8,6,'T20: 8 beurten'),
+  DT('T20 met buren',nums([5,20,1],'T'),4,7,'T5, T20, T1: 4 beurten','Zo leer je je misser rond de 20 te sturen.'),
+  {k:'mrk',min:12,t:'20 t/m Bull'}]},
+ {id:'t12',cat:'T',n:'Tactics-training',lvl:'Gemiddeld',d:'Twee potjes Tactics met daartussen de trebles die je nodig hebt om snel te sluiten.',b:[
+  {k:'tac',min:12,t:'Tactics, ronde 1'},
+  DT('Tactics-trebles',nums([20,19,18,17,16,15],'T'),3,10,'T20 t/m T15: 3 beurten'),
+  DT('Bullseye',[{n:25,r:'D'}],6,5,'Bullseye: 6 beurten','De bull sluit je het snelst met de bullseye.'),
+  {k:'tac',min:12,t:'Tactics, ronde 2',d:'Kun je met minder pijlen alles sluiten?'}]},
+ {id:'u6',cat:'U',n:'Checkouts onder de 40',lvl:'Beginner',d:'De finishes die je het vaakst nodig hebt. Rustig opgebouwd voor beginners.',b:[
+  DT('Kleine finishes',nums([20,16,10,8,4],'D'),3,10,'D20, D16, D10, D8, D4: 3 beurten','Dit zijn finishes van 40, 32, 20, 16 en 8.'),
+  {k:'dbl',min:12,t:'Doubles D1 t/m Bull'},
+  {k:'x01',min:6,t:'Afsluiter: een leg 501'}]},
+ {id:'u7',cat:'U',n:'Twee-pijls finishes',lvl:'Gemiddeld',d:'Finishen tussen 41 en 100 vraagt een goede setup-pijl. Oefen dat in 121 en in legs 501.',b:[
+  {k:'c121',cfg:{n:5,fail:'down'},min:12,t:'121: 5 pogingen',d:'Mislukt het, dan ga je 1 omlaag.'},
+  DT('Uitgooi-doubles',nums([20,16,8],'D'),4,9,'D20, D16, D8: 4 beurten'),
+  {k:'x01',min:6,t:'501: leg 1'},{k:'x01',min:6,t:'501: leg 2'}]},
+ {id:'u8',cat:'U',n:'121-marathon',lvl:'Gevorderd',d:'Twee keer 121 met doubles ertussen. Finishen onder druk, steeds weer.',b:[
+  {k:'c121',cfg:{n:10,fail:'stay'},min:20,t:'121: 10 pogingen'},
+  DT('Uitgooi-doubles',nums([20,16,12,8],'D'),3,9,'D20, D16, D12, D8: 3 beurten'),
+  {k:'c121',cfg:{n:5,fail:'reset'},min:12,t:'121: 5 pogingen, terug naar 121 bij missen',d:'Elke misser kost je je hele voorsprong.'}]},
+ {id:'u9',cat:'U',n:'Bull-finishes',lvl:'Gevorderd',d:'Finishes als 50, 100 en 170 eindigen op de bullseye. Maak het midden je vriend.',b:[
+  DT('Bullseye',[{n:25,r:'D'}],12,9,'Bullseye: 12 beurten','Alleen het rode midden telt.'),
+  DT('Bull (25)',[{n:25,r:'S'}],8,5,'Bull 25 of bullseye: 8 beurten'),
+  {k:'c121',cfg:{n:5,fail:'stay'},min:12,t:'121: 5 pogingen'},
+  {k:'x01',min:6,t:'Afsluiter: een leg 501'}]},
+ {id:'u10',cat:'U',n:'Wedstrijdfinish',lvl:'Alle niveaus',d:'Drie legs 501 en een Bob\'s 27. Zo train je uitgooien zoals in een echte wedstrijd.',b:[
+  {k:'x01',min:6,t:'501: leg 1'},{k:'x01',min:6,t:'501: leg 2'},{k:'x01',min:6,t:'501: leg 3'},
+  {k:'bobs',min:12,t:"Bob's 27"}]},
+ {id:'u11',cat:'U',n:'Hoge finishes',lvl:'Gevorderd',d:'Finishes boven de 100 beginnen met een treble. Train de trebles, 121 en de bullseye.',b:[
+  DT('Setup-trebles',nums([20,19,18],'T'),4,9,'T20, T19, T18: 4 beurten','Met deze trebles begin je de meeste hoge finishes.'),
+  {k:'c121',cfg:{n:10,fail:'stay'},min:20,t:'121: 10 pogingen'},
+  DT('Bullseye',[{n:25,r:'D'}],6,5,'Bullseye: 6 beurten','De laatste pijl van 170: T20 · T20 · Bull.'),
+  {k:'x01',min:6,t:'Afsluiter: een leg 501'}]},
+ {id:'a8',cat:'A',n:'Allround 40',lvl:'Gemiddeld',d:'Van alles een beetje in 40 minuten: singles, punten scoren, doubles en een leg 501.',b:[
+  {k:'atc',m:'S',min:8,t:'Rond de klok op singles'},{k:'mrk',min:10,t:'20 t/m Bull'},{k:'dbl',min:12,t:'Doubles D1 t/m Bull'},{k:'x01',min:6,t:'Afsluiter: een leg 501'}]},
+ {id:'a9',cat:'A',n:'Precisie en power',lvl:'Gevorderd',d:'Trebles voor het scoren, doubles voor het uitgooien en Tactics om alles te combineren.',b:[
+  DT('Treble 20',nums([20],'T'),8,6,'T20: 8 beurten'),
+  DT('D16 en D8',nums([16,8],'D'),5,7,'D16 en D8: 5 beurten'),
+  {k:'tac',min:12,t:'Tactics'},
+  {k:'x01',min:6,t:'501: leg 1'},{k:'x01',min:6,t:'501: leg 2'}]},
+ {id:'a10',cat:'A',n:'Speels trainen',lvl:'Beginner',d:'Leer de basis met spellen in plaats van drills. Ideaal om er gewoon lekker in te komen.',b:[
+  {k:'mrk',min:10,t:'20 t/m Bull'},{k:'tac',min:12,t:'Tactics'},{k:'atc',m:'S',min:10,t:'Rond de klok op singles'}]},
+ {id:'a11',cat:'A',n:'Weekend-uur',lvl:'Alle niveaus',d:'Een compleet uur voor in het weekend, met alles wat je in een wedstrijd nodig hebt.',b:[
+  {k:'atc',m:'S',min:10,t:'Rond de klok op singles'},
+  DT('T20 en T19',nums([20,19],'T'),5,8,'T20 en T19: 5 beurten'),
+  {k:'dbl',min:12,t:'Doubles D1 t/m Bull'},{k:'bobs',min:12,t:"Bob's 27"},
+  {k:'x01',min:6,t:'501: leg 1'},{k:'x01',min:6,t:'501: leg 2'}]},
+ {id:'a12',cat:'A',n:'Comeback na een pauze',lvl:'Beginner',d:'Even niet gegooid? Deze training brengt je ritme rustig terug zonder dat het frustreert.',b:[
+  {k:'atc',m:'S',min:8,t:'Rond de klok op singles'},
+  DT('Single 20',nums([20],'S'),10,6,'Single 20: 10 beurten','Rustig ritme vinden.'),
+  DT('D20 en D16',nums([20,16],'D'),4,6,'D20 en D16: 4 beurten'),
+  {k:'x01',min:6,t:'Afsluiter: een leg 501'}]},
+ {id:'a13',cat:'A',n:'Toernooivoorbereiding',lvl:'Gevorderd',d:'Speel je binnenkort een toernooi? Deze training lijkt op een wedstrijddag: veel legs en finishen onder druk.',b:[
+  {k:'x01',min:6,t:'501: leg 1'},{k:'x01',min:6,t:'501: leg 2'},
+  DT('Treble 20',nums([20],'T'),6,5,'T20: 6 beurten'),
+  {k:'c121',cfg:{n:5,fail:'stay'},min:12,t:'121: 5 pogingen'},
+  {k:'x01',min:6,t:'501: leg 3'},{k:'x01',min:6,t:'501: leg 4'},
+  {k:'bobs',min:12,t:"Bob's 27"}]}
 
 ];
 PRG.forEach(p=>{if(!p.b[0].wu)p.b.unshift(WU);p.min=p.b.reduce((a,x)=>a+x.min,0)});
@@ -1650,7 +1988,7 @@ function renderProgStep(){
 }
 function progNext(){
  const p=PRG.find(x=>x.id==PROG.id);G=null;PROG.i++;
- if(PROG.i>=p.b.length){PROG.end=true;PLOG.push({id:p.id,ts:Date.now()});try{localStorage.setItem(LP,JSON.stringify(PLOG.slice(-500)))}catch(e){}}
+ if(PROG.i>=p.b.length){PROG.end=true;PLOG.push({id:p.id,ts:Date.now()});try{localStorage.setItem(LP,JSON.stringify(PLOG.slice(-500)))}catch(e){}setTimeout(()=>checkTro(),400)}
  renderProgStep();
 }
 
@@ -1684,6 +2022,9 @@ function buildReport(P,per,key){
   if(s.n>1)kv.push(['Uitslag',s.win?'Gewonnen':`Plaats ${s.pos} van ${s.n}`]);
   const prev=all.filter(x=>x.drill==k&&x.ts<s.ts&&(k!='atc'||(x.mode||'A')==(s.mode||'A'))),pb=best(k,null,prev);
   if(pb!=null)kv.push(['Record vóór deze sessie',fmt(k,pb)]);if(s.rec)kv.push(['Nieuw record','Ja']);
+  {const pv=prev.slice(-10),pa=pv.length?pv.reduce((x,y)=>x+y.score,0)/pv.length:null,lo=DR[k].low;
+   const msg=s.rec?'Nieuw persoonlijk record. Top gedaan!':pa==null?'Je eerste sessie van dit spel: dit is je startpunt. Vanaf hier kun je alleen maar groeien.':Math.abs(s.score-pa)<1e-9?`Precies op je gemiddelde van je vorige sessies (${fmt(k,Math.round(pa*10)/10)}). Lekker stabiel!`:(lo?s.score<=pa:s.score>=pa)?`Beter dan je gemiddelde van je vorige sessies (${fmt(k,Math.round(pa*10)/10)}). Lekker bezig!`:`Iets onder je gemiddelde van je vorige sessies (${fmt(k,Math.round(pa*10)/10)}). Zo'n sessie hoort erbij${pb!=null?`: je record staat op ${fmt(k,pb)}, dus je weet dat je het kunt`:''}.`;
+   R.blocks.push({h:'In het kort',list:[msg]})}
   R.blocks.push({h:'Sessie',kv});
   if(k=='x01'&&Array.isArray(s.t)){let r=501;const rows=s.t.map((v,i)=>{const b=v<0;if(!b)r-=v;return[String(i+1),b?'bust':String(v),String(r)]});R.blocks.push({h:'Beurten',table:{head:['Beurt','Score','Rest'],w:[1,1,1],rows}});
    const st=x01Stats([s]);R.blocks.push({h:'Kengetallen',kv:[['3-pijlgemiddelde',nf(st.avg)],['First 9 gemiddelde',st.f9==null?'–':nf(st.f9)],['Checkout-%',st.fin==null?'–':nf(st.fin*100,1)+`% (${st.fh} van ${st.fa} pijlen op een dubbel)`],["180's",String(st.c180)],['140+',String(st.c140)],['100+',String(st.c100)],['80+',String(st.c80)]]})}
@@ -1698,9 +2039,18 @@ function buildReport(P,per,key){
  const ps=per=='D'?864e5:0,lo=new Date(t0),hi=new Date(t1);
  const prog=PLOG.filter(x=>pkey(x.ts,per)[0]==g.k).length;
  R.blocks.push({h:'Samenvatting',kv:[['Sessies',String(L.length)],['Verschillende spellen',String(gs.size)],['Trainingen afgerond',String(prog)],['Eerste en laatste sessie',`${lo.toLocaleDateString('nl-NL',{day:'numeric',month:'short'})} – ${hi.toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}`],['Vergeleken met',pg?pg.l+(per=='W'?' '+pg.k.slice(0,4):''):'geen eerdere periode']]});
+ {const rows0=gameRows(L),prow0=gameRows(Lp),hl=[],rc=L.filter(s=>s.rec);
+  if(rc.length)hl.push(`${rc.length} ${rc.length==1?'nieuw persoonlijk record':'nieuwe persoonlijke records'}: ${[...new Set(rc.map(s=>DR[s.drill].n))].join(', ')}.`);
+  const up=rows0.filter(r=>{const q=prow0.find(x=>x.nm==r.nm);return q&&(DR[r.k].low?r.avg<q.avg:r.avg>q.avg)});
+  if(up.length)hl.push(`Beter dan de vorige periode bij ${up.map(r=>r.nm).join(', ')}.`);
+  if(prog)hl.push(`${prog} ${prog==1?'training':'trainingen'} helemaal afgerond.`);
+  const wn=L.filter(s=>s.win).length;if(wn)hl.push(`${wn} ${wn==1?'potje':'potjes'} gewonnen.`);
+  if(pg&&L.length>Lp.length)hl.push(`Vaker getraind dan de vorige periode (${L.length} tegen ${Lp.length} sessies).`);
+  if(!hl.length)hl.push(`Je trainde ${L.length} ${L.length==1?'sessie':'sessies'} in deze periode. Elke sessie bouwt aan je vorm, ook als de cijfers een keer tegenvallen.`);
+  R.blocks.push({h:'Hoogtepunten',list:hl})}
  const X=L.filter(s=>s.drill=='x01');
  if(X.length){const a=x01Stats(X),b=Lp.some(s=>s.drill=='x01')?x01Stats(Lp.filter(s=>s.drill=='x01')):null;
-  const dv=(x,y,f,hb)=>x==null||y==null?'':(Math.abs(x-y)<1e-9?' (gelijk)':` (${(hb?x>y:x<y)?'beter':'minder'}: ${x>y?'+':'−'}${f(Math.abs(x-y))})`);
+  const dv=(x,y,f,hb)=>x==null||y==null?'':(Math.abs(x-y)<1e-9?' (gelijk)':` (${(hb?x>y:x<y)?'beter':'iets lager'}: ${x>y?'+':'−'}${f(Math.abs(x-y))})`);
   R.blocks.push({h:'501',kv:[['Legs gespeeld',a.legs+(b?dv(a.legs,b.legs,v=>v,true):'')],['Legs uitgegooid',String(a.won)],['3-pijlgemiddelde',(a.avg==null?'–':nf(a.avg))+(b?dv(a.avg,b.avg,v=>nf(v),true):'')],['First 9 gemiddelde',(a.f9==null?'–':nf(a.f9))+(b?dv(a.f9,b.f9,v=>nf(v),true):'')],['Checkout-%',(a.fin==null?'–':nf(a.fin*100,1)+'%'+` (${a.fh} van ${a.fa} pijlen op een dubbel)`)+(b&&b.fin!=null&&a.fin!=null?dv(a.fin*100,b.fin*100,v=>nf(v,1)+'%',true):'')],
    ["180's",a.hasT?String(a.c180):'–'],['140+',a.hasT?String(a.c140):'–'],['100+',a.hasT?String(a.c100):'–'],['80+',a.hasT?String(a.c80):'–'],['Beste leg',a.best==null?'–':a.best+' pijlen'+(b&&b.best!=null?dv(a.best,b.best,v=>v+' pijlen',false):'')]]})}
  const rows=gameRows(L),prow=gameRows(Lp);
@@ -1709,7 +2059,7 @@ function buildReport(P,per,key){
  if(Dd.length){const rowsD=T.map((t,i)=>{let hh=0,n=0;Dd.forEach(s=>{if(isFinite(s.res[i])){hh+=+s.res[i];n+=3}});return[tlabel(t,'D'),n?nf(hh/n*100,0)+'%':'–',`${hh} van ${n}`]});R.blocks.push({h:'Doubles: raak per double',table:{head:['Double','Raak','Pijlen'],w:[1,1,1],rows:rowsD}})}
  R.blocks.push({h:'Alle sessies',table:{head:['Datum','Spel','Resultaat','Details'],w:[1.6,1.8,1.3,3.3],rows:L.slice().reverse().map(s=>{const d=new Date(s.ts);return[d.toLocaleDateString('nl-NL',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}),DR[s.drill].n,fmt(s.drill,s.score),detail(s)]})}});
  const A=advice(P).filter(a=>a.lvl!='goed').slice(0,3);
- if(A.length)R.blocks.push({h:'Aandachtspunten (op basis van al je resultaten)',list:A.map(a=>`${a.t}: ${a.a}`)});
+ if(A.length)R.blocks.push({h:'Volgende stappen (op basis van al je resultaten)',list:A.map(a=>`${a.t}: ${a.a}`)});
  R.file=`Darttraining ${R.title.toLowerCase()} ${R.period}`;
  return R;
 }
@@ -1851,10 +2201,35 @@ function pfSummary(p){const a=[];if(p.fn||p.ln)a.push(esc([p.fn,p.ln].filter(Boo
  const d=[p.brand,p.type].filter(Boolean).map(esc).join(' ')+(p.wt?` ${nf(p.wt,1)} g`:'');if(d.trim())a.push(d.trim());
  if(p.comp)a.push('competitie'+(p.bond?' '+esc(p.bond):'')+(p.team?' · '+esc(p.team):'')+(p.div?' · '+esc(p.div):'')+(p.yrs!=null?` · ${p.yrs} jaar actief`:''));return a.join(' · ')}
 let PFP=null;
+let SETMODE='set';
+function setRobotsHTML(){
+ const slots=['Robot','Robot 2','Robot 3','Robot 4'].filter((s,i)=>i==0||(CFG.rb&&CFG.rb[s])||LINE.includes(s));
+ return slots.map(b=>{const c=rbc(b),au=c.auto!==false,st=(f,dis1,dis2,lab)=>`<div class="step"><button data-a="rb:${b}:${f}:-1"${dis1?' disabled':''} aria-label="Minder">−</button><b>${lab}</b><button data-a="rb:${b}:${f}:1"${dis2?' disabled':''} aria-label="Meer">+</button></div>`;
+  const a5=autoInfo('x01'),aL=autoInfo('tac');
+  return`<div class="sgrp">${slots.length>1?`<p class="bh">${esc(b)}</p>`:''}<div class="mrow"><span>Niveau instellen<small>${au?'Past zich aan je resultaten aan: win je, dan wordt hij sterker, verlies je, dan zwakker':'Je stelt het niveau zelf in'}</small></span>${seg('rbm:'+b,[['auto','Automatisch'],['man','Handmatig']],au?'auto':'man')}</div>`+(au
+   ?`<div class="mrow"><span>Nu automatisch<small>501, 121 en Balletje balletje: gemiddelde ${a5.avg}${a5.bd?' · 1 op de '+dlab(a5.bd)+' op een double':''}. Andere spellen: niveau ${aL.lvl} (${lvTxt(aL.lvl)}). Per spel kan dit iets verschillen door je winst en verlies in dat spel.</small></span></div>`
+   :`<div class="mrow"><span>Gemiddelde<small>Voor 501, 121 en Balletje balletje: 3-pijlgemiddelde over een hele leg 501</small></span>${st('avg',c.avg<=BL[0],c.avg>=BL[BL.length-1],c.avg)}</div><div class="mrow"><span>Pijlen per double<small>${c.bd?`Raakt gemiddeld 1 op de ${dlab(c.bd)} pijlen op een double`:`Automatisch: ongeveer 1 op de ${nf(autoDbl(c.avg),1)}`}</small></span>${st('bd',c.bd<=0,c.bd>=DL[DL.length-1],c.bd?dlab(c.bd):'auto')}</div><div class="mrow"><span>Niveau andere spellen<small>1 is het zwakst, 20 het best · ${lvTxt(c.lvl)}</small></span>${st('lvl',c.lvl<=1,c.lvl>=20,c.lvl)}</div>`)+'</div>'}).join('')}
 function openSettings(){
  const P=CFG.profiles,cnt=n=>S.filter(s=>pn(s)==n).length;
- let body;
- if(PFE!==-1){
+ let body,ttl={set:'Instellingen',prof:'Profiel',wa:'Worpanalyse'}[SETMODE]||'Instellingen';
+ if(SETMODE=='set'){
+  body=`<h4>Robot</h4><p>De standaardinstellingen van de robot. Je kunt ze ook aanpassen in het instelscherm van een spel, nadat je de robot als tegenstander hebt gekozen.</p>${setRobotsHTML()}
+  <h4 style="margin-top:28px">Worpanalyse</h4>
+  <div class="tgl"><span><b>Worpanalyse</b><small>${CFG.waOff?'Uit: het onderdeel staat niet bij Training en telt niet mee in je trainingsadvies. Je eerdere analyses blijven bewaard.':'Aan: meet je worp met de webcam of een video (in de lokale versie) en neem de bevindingen mee in je trainingsadvies.'}</small></span><button class="sw${CFG.waOff?'':' on'}" data-a="watog" role="switch" aria-checked="${!CFG.waOff}" aria-label="Worpanalyse aan of uit"><i></i></button></div>
+  ${CFG.waOff?'':`<div class="dbtn" style="margin-top:10px"><button data-a="wa">${list('wa',human()).length?'Nieuwe worpanalyse':'Start worpanalyse'}</button></div>`}
+  <h4 style="margin-top:28px">App en gegevens</h4>
+  <p>${LOCAL?'Je gebruikt de <b>lokale versie</b>: alles wordt bewaard in deze browser op dit apparaat.':'Je resultaten worden bewaard in je Claude-account.'} Met exporteren en importeren neem je je resultaten, profielen en foto's mee tussen de versie in Claude en de lokale versie op je laptop.</p>
+  <div class="dbtn">${LOCAL?'':`<button data-a="appdl"${canSave()?'':' disabled'}>App downloaden (HTML)</button>`}<button data-a="dexp"${canSave()?'':' disabled'}>Gegevens exporteren</button><label class="upl2">Gegevens importeren<input type="file" accept=".json,application/json" data-imp="1"></label></div>
+  <p class="msg" id="dmsg"></p>
+  <p class="pfn">Je voortgang resetten doe je op het tabblad Voortgang.</p>
+  <div class="btns"><button class="btn big2" data-a="close">Klaar</button></div>`;
+ }else if(SETMODE=='wa'){
+  const s=list('wa',human()).slice(-1)[0];
+  body=`<div class="tgl"><span><b>Worpanalyse</b><small>${CFG.waOff?'Uit: het onderdeel staat niet bij Training en telt niet mee in je trainingsadvies. Je eerdere analyses blijven bewaard.':'Aan: meet je worp met de webcam of een video (in de lokale versie) en neem de bevindingen mee in je trainingsadvies.'}</small></span><button class="sw${CFG.waOff?'':' on'}" data-a="watog" role="switch" aria-checked="${!CFG.waOff}" aria-label="Worpanalyse aan of uit"><i></i></button></div>
+  ${CFG.waOff?'':`<h4 style="margin-top:24px">${s?'Laatste analyse':'Nog geen analyse'}</h4><p>${s?`${new Date(s.ts).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})}, camera ${WAV[s.view||'side']}: techniekscore <b>${s.score}/100</b>${s.f&&s.f.length?'. Hiermee kun je je worp nog verbeteren: '+s.f.map(k=>WAF[k]).join(', ').toLowerCase():'. Niets gevonden om aan te werken, netjes!'}.`:'Laat je worp meten met je webcam of een video. De bevindingen komen terug in je trainingsadvies.'}</p>
+  <div class="btns"><button class="btn y big2" data-a="wa">${s?'Nieuwe analyse':'Start worpanalyse'}</button><button class="btn big2" data-a="close">Sluiten</button></div>`}
+  ${CFG.waOff?'<div class="btns"><button class="btn big2" data-a="close">Klaar</button></div>':''}`;
+ }else if(PFE!==-1){
   const p=PFE=='new'?{n:'',c:PFC}:P[PFE];if(!p){PFE=-1;return openSettings()}
   const ph=PFP===null?PHOTOS[p.id]:PFP,fld=(k,l,t,extra)=>`<label class="fl"><span>${l}</span><input name="${k}" type="${t||'text'}" value="${p[k]!=null?esc(p[k]):''}" ${extra||''}></label>`;
   body=`<h4>${PFE=='new'?'Nieuw profiel':'Profiel bewerken'}</h4>
@@ -1876,17 +2251,10 @@ function openSettings(){
   <ul class="pfl">${P.map((p,i)=>`<li>${av(p.n,'lg')}<span class="pn2"><b>${esc(p.n)}</b><small>${p.n==CFG.me?'<em>★ Hoofdprofiel</em> · ':''}${cnt(p.n)} sessies</small>${pfSummary(p)?`<small class="sum">${pfSummary(p)}</small>`:''}</span>
    <span class="pfb">${p.n!=CFG.me?`<button data-a="pfme:${i}">Maak hoofdprofiel</button>`:''}${LINE.includes(p.n)?'':`<button data-a="pfline:${i}">In spel</button>`}<button data-a="pfed:${i}">Bewerk</button>${p.n!=CFG.me?`<button class="${sure=='pf'+i?'dz':''}" data-a="pfdel:${i}">${sure=='pf'+i?'Zeker?':'Verwijder'}</button>`:''}</span></li>`).join('')}</ul>
   <button class="sv" data-a="pfnew">+ Nieuw profiel</button>
-  <h4 style="margin-top:28px">Functies</h4>
-  <div class="tgl"><span><b>Worpanalyse</b><small>${CFG.waOff?'Uit: het onderdeel staat niet bij Training en telt niet mee in je trainingsadvies. Je eerdere analyses blijven bewaard.':'Aan: meet je worp met de webcam of een video (in de lokale versie) en neem de bevindingen mee in je trainingsadvies.'}</small></span><button class="sw${CFG.waOff?'':' on'}" data-a="watog" role="switch" aria-checked="${!CFG.waOff}" aria-label="Worpanalyse aan of uit"><i></i></button></div>
-  <h4 style="margin-top:28px">App en gegevens</h4>
-  <p>${LOCAL?'Je gebruikt de <b>lokale versie</b>: alles wordt bewaard in deze browser op dit apparaat.':'Je resultaten worden bewaard in je Claude-account.'} Met exporteren en importeren neem je je resultaten, profielen en foto's mee tussen de versie in Claude en de lokale versie op je laptop.</p>
-  <div class="dbtn">${LOCAL?'':`<button data-a="appdl"${canSave()?'':' disabled'}>App downloaden (HTML)</button>`}<button data-a="dexp"${canSave()?'':' disabled'}>Gegevens exporteren</button><label class="upl2">Gegevens importeren<input type="file" accept=".json,application/json" data-imp="1"></label></div>
-  <p class="msg" id="dmsg"></p>
-  ${rsHTML()}
   <p class="pfn">Wijzig je de naam in het spel, dan gaan alle eerdere resultaten van die speler mee. Verwijder je een profiel, dan blijven de resultaten bewaard in Voortgang.</p>
   <div class="btns"><button class="btn big2" data-a="close">Klaar</button></div>`;
  }
- $('#modal').innerHTML=`<div class="mbox set" role="dialog" aria-modal="true" aria-labelledby="sth"><header><h2 id="sth">Instellingen</h2><button class="x" data-a="close" aria-label="Sluiten">×</button></header>${body}</div>`;
+ $('#modal').innerHTML=`<div class="mbox set" role="dialog" aria-modal="true" aria-labelledby="sth"><header><h2 id="sth">${ttl}</h2><button class="x" data-a="close" aria-label="Sluiten">×</button></header>${body}</div>`;
  $('#modal').hidden=false;
 }
 function pfSubmit(form){
@@ -1927,7 +2295,7 @@ function rsHTML(){
  <p>Wis resultaten om opnieuw te beginnen met je statistieken, voortgang en trainingsadvies. Profielen, foto's en instellingen blijven staan.</p>
  <div class="rsbox"><p class="rsl">Van wie</p><div class="rsc" role="group" aria-label="Van wie">${['*',...names].map(n=>`<button data-a="rsw:${esc(n)}" aria-pressed="${rsW==n}">${n=='*'?'Iedereen':(n==me?'★ ':'')+esc(n)}</button>`).join('')}</div>
  <p class="rsl">Wat</p><div class="rsc" role="group" aria-label="Wat">${Object.entries(RSK).map(([k,l])=>`<button data-a="rsk:${k}" aria-pressed="${rsK==k}">${l}</button>`).join('')}</div>
- <p style="font-size:14px;margin:6px 0 12px">${none?`Er is niets om te wissen voor ${esc(who)}.`:`Dit wist <b>${parts.join(' en ')}</b> van ${esc(who)}${rsK=='all'?'':' ('+RSK[rsK].toLowerCase()+')'}. Dit kun je niet ongedaan maken. Exporteer je gegevens eerst als je een reservekopie wilt.`}</p>
+ <p style="font-size:14px;margin:6px 0 12px">${none?`Er is niets om te wissen voor ${esc(who)}.`:`Dit wist <b>${parts.join(' en ')}</b> van ${esc(who)}${rsK=='all'?'':' ('+RSK[rsK].toLowerCase()+')'}${rsK=='all'&&(rsW=='*'||rsW==me)?', inclusief de prijzenkast':''}. Dit kun je niet ongedaan maken. Exporteer je gegevens eerst als je een reservekopie wilt.`}</p>
  <div class="dbtn"><button class="rsgo${sure=='rs'?' sure':''}" data-a="rsgo"${none?' disabled':''}>${sure=='rs'?'Zeker? Tik nogmaals om te wissen':'Voortgang resetten'}</button>${none?'':`<button data-a="dexp"${canSave()?'':' disabled'}>Eerst exporteren</button>`}</div>
  ${rsMsg?`<p class="msg" style="color:#7fd37f">${esc(rsMsg)}</p>`:''}</div>`;
 }
@@ -1937,9 +2305,86 @@ function doReset(){
  S=S.filter(s=>!ids.has(s.id));saveLocal();
  if(DB)L.forEach(s=>DB.doc(COL+'/'+s.id).delete().catch(()=>{}));
  if(np){PLOG=[];try{localStorage.setItem(LP,'[]')}catch(e){}}
+ if(rsK=='all'&&(rsW=='*'||rsW==human())&&CFG.tro){delete CFG.tro[troPid()];saveCfg()}
+ if(rsK=='all'&&(rsW=='*'||rsW==human())){const pid=troPid();TS.log=TS.log.filter(x=>x.pid!=pid);if(TS.cur&&TS.cur.pid==pid)TS.cur=null;tbSync();tsave()}
  rsMsg=`Gewist: ${L.length} ${L.length==1?'sessie':'sessies'}${np?` en ${np} afgeronde ${np==1?'training':'trainingen'}`:''}.`;
  statP=null;refresh();
 }
+/* ---------- prijzenkast ---------- */
+const TRN=['Brons','Zilver','Goud','Platina','Diamant','Legende','Meester','Icoon'],TRC=['#cd7f32','#c9d1d9','#ffc400','#6fe3d6','#8ec5ff','#d08bff','#ff6b6b','#ffffff'];
+const TROS=[
+ {id:'tr',n:'Trainingen afgerond',u:n=>`${n} ${n==1?'training':'trainingen'} helemaal afgerond`,t:[1,5,10,25,50,100,200],v:D=>D.prog},
+ {id:'dg',n:'Trainingsdagen',u:n=>`Op ${n} verschillende dagen getraind`,t:[3,10,25,50,100,200,365],v:D=>D.days},
+ {id:'rk',n:'Trainingsreeks',u:n=>`${n} dagen achter elkaar getraind`,t:[2,3,5,7,14,21,30],v:D=>D.streak},
+ {id:'ma',n:'Wedstrijdgemiddelde 501',u:n=>`Gemiddelde van ${n} over een hele wedstrijd 501`,t:[30,40,50,60,70,80,90,100],v:D=>D.mavg,dec:1},
+ {id:'lg',n:'Legs uitgegooid',u:n=>`${n} ${n==1?'leg':'legs'} 501 uitgegooid`,t:[1,10,50,100,250,500,1000],v:D=>D.legs},
+ {id:'bl',n:'Beste leg',low:1,u:n=>n==9?'Een 9-darter!':`Een leg 501 in ${n} pijlen of minder`,t:[36,30,24,21,18,15,12,9],v:D=>D.bleg},
+ {id:'hf',n:'Hoogste finish',u:n=>n==170?'De Big Fish: 170 uitgooien':`Een finish van ${n} of hoger`,t:[40,60,80,100,121,140,161,170],v:D=>D.hfin},
+ {id:'m180',n:"180's",u:n=>n==1?'Je eerste 180':`${n} keer 180 gegooid`,t:[1,5,10,25,50,100],v:D=>D.c180},
+ {id:'m140',n:'Beurten van 140+',u:n=>`${n} keer 140 of meer gegooid`,t:[1,10,50,100,250,500],v:D=>D.c140},
+ {id:'m100',n:'Beurten van 100+',u:n=>`${n} keer 100 of meer gegooid`,t:[10,50,100,250,500,1000],v:D=>D.c100},
+ {id:'ck',n:'Checkout-% in een maand',u:n=>`Checkout-% van ${n}% in een maand (min. 20 pijlen op een dubbel)`,t:[10,15,20,25,30,35,40,50],v:D=>D.ckp,dec:1},
+ {id:'wn',n:'Potjes gewonnen',u:n=>`${n} ${n==1?'potje':'potjes'} gewonnen tegen een vriend of de robot`,t:[1,5,10,25,50,100],v:D=>D.wins},
+ {id:'db',n:'Doubles',u:n=>`${n}% raak in één sessie Doubles`,t:[10,20,30,40,50,60],v:D=>D.dbl},
+ {id:'atc',n:'Rond de klok',low:1,u:n=>`Rond de klok (alle vakken) in ${n} pijlen of minder`,t:[80,60,50,40,30,25,21],v:D=>D.atc},
+ {id:'bob',n:"Bob's 27",u:n=>`Eindscore van ${n} bij Bob's 27`,t:[100,250,400,600,800,1000],v:D=>D.bobs},
+ {id:'mrk',n:'20 t/m Bull',u:n=>`${n} punten in één potje 20 t/m Bull`,t:[15,25,35,45,55,65],v:D=>D.mrk},
+ {id:'tac',n:'Tactics',u:n=>`${String(n).replace('.',',')} MPR in een potje Tactics`,t:[1,1.5,2,2.5,3,3.5],v:D=>D.tac,dec:2},
+ {id:'c121',n:'121',u:n=>`Finish ${n} gehaald bij 121`,t:[121,125,130,140,150,161,170],v:D=>D.c121}
+];
+TROS.push({id:'tg',n:'Toernooien gespeeld',u:n=>`${n} ${n==1?'toernooi':'toernooien'} uitgespeeld`,t:[1,5,10,25,50,100],v:D=>D.tg},
+ {id:'tpo',n:'Podiumplaatsen',u:n=>`${n} keer bij de eerste 3 in een toernooi`,t:[1,3,5,10,25,50],v:D=>D.tpo},
+ {id:'tw',n:'Toernooien gewonnen',u:n=>n==1?'Je eerste toernooi gewonnen':`${n} toernooien gewonnen`,t:[1,3,5,10,25,50],v:D=>D.tw});
+const TROT=TROS.reduce((a,s)=>a+s.t.length,0);
+function troPid(){const p=CFG.profiles.find(x=>x.n==human());return p?p.id:'me'}
+function troData(){
+ const P=human(),L=S.filter(s=>pn(s)==P),X=L.filter(s=>s.drill=='x01'),st=X.length?x01Stats(X):null,mx=a=>a.length?Math.max(...a):null;
+ const g={};X.forEach(s=>{const k=s.match||s.game;(g[k]=g[k]||[]).push(s)});
+ const fin=X.filter(s=>!s.rem&&s.darts);
+ const dn=[...new Set(L.map(s=>{const d=new Date(s.ts);return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)}))].sort((a,b)=>a-b);
+ let streak=dn.length?1:0,run=1;for(let i=1;i<dn.length;i++){run=dn[i]-dn[i-1]==1?run+1:1;streak=Math.max(streak,run)}
+ const gm={};X.forEach(s=>{const k=pkey(s.ts,'M')[0];(gm[k]=gm[k]||[]).push(s)});
+ const by=k=>L.filter(s=>s.drill==k).map(s=>+s.score||0);
+ const TL=TS.log.filter(x=>x.pid==troPid());
+ return{tg:TL.length,tpo:TL.filter(x=>x.place<=3).length,tw:TL.filter(x=>x.place==1).length,prog:PLOG.length,days:dn.length,streak,
+  mavg:mx(Object.values(g).map(a=>x01Stats(a).avg||0)),legs:fin.length,bleg:fin.length?Math.min(...fin.map(s=>s.darts)):null,
+  hfin:mx(fin.map(s=>Array.isArray(s.t)&&s.t.length?Math.max(0,s.t[s.t.length-1]):0)),
+  c180:st?st.c180:0,c140:st?st.c140:0,c100:st?st.c100:0,
+  ckp:mx(Object.values(gm).map(a=>x01Chk(a)).filter(c=>c.a>=20).map(c=>c.p*100)),
+  wins:L.filter(s=>s.n>1&&s.win).length,dbl:mx(by('dbl')),
+  atc:(a=>a.length?Math.min(...a):null)(L.filter(s=>s.drill=='atc'&&(!s.mode||s.mode=='A')&&s.darts).map(s=>s.darts)),
+  bobs:mx(by('bobs')),mrk:mx(by('mrk')),tac:mx(by('tac')),c121:mx(by('c121'))}}
+function troOk(s,i,v){return v!=null&&(s.low?v<=s.t[i]:v>=s.t[i])}
+function troState(){
+ const D=troData(),pid=troPid(),st=(CFG.tro&&CFG.tro[pid])||{};
+ return TROS.map(s=>{const v=s.v(D),got=s.t.map((_,i)=>st[s.id+':'+i]||(troOk(s,i,v)?-1:0));let nx=got.findIndex(x=>!x);
+  const pr=nx<0?1:v==null||v===0?0:Math.max(0,Math.min(1,s.low?s.t[nx]/v:v/s.t[nx]));return{s,v,got,nx,pr}})}
+function checkTro(silent){
+ CFG.tro=CFG.tro||{};const pid=troPid(),init=!CFG.tro[pid],st=CFG.tro[pid]=CFG.tro[pid]||{},D=troData(),now=Date.now(),nw=[];
+ TROS.forEach(s=>{const v=s.v(D);s.t.forEach((_,i)=>{const k=s.id+':'+i;if(!st[k]&&troOk(s,i,v)){st[k]=now;nw.push({s,i})}})});
+ if(nw.length)saveCfg();
+ if(!init&&!silent&&nw.length)troToast(nw);
+ return nw}
+function trSvg(c,lock){const f=lock?'#262626':c,sk=lock?'#3a3a3a':c;return`<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M10 6H5.5a4.5 4.5 0 0 0 4.8 8.5M30 6h4.5a4.5 4.5 0 0 1-4.8 8.5" fill="none" stroke="${sk}" stroke-width="2.6" stroke-linecap="round"/><path d="M9 3h22v10.5a11 11 0 0 1-22 0z" fill="${f}"${lock?` stroke="${sk}" stroke-width="1.2"`:''}/><path d="M17.5 24h5l1.5 8h-8z" fill="${f}"/><rect x="11" y="32" width="18" height="5" rx="1.6" fill="${f}"/><rect x="8" y="37" width="24" height="7" rx="2.2" fill="${lock?'#1e1e1e':'#2b2b2b'}"${lock?'':` stroke="${c}" stroke-width="1.4"`}/>${lock?'<path d="M17 15v-2.5a3 3 0 0 1 6 0V15M16 15h8v6h-8z" fill="none" stroke="#555" stroke-width="1.4"/>':'<path d="M13 6.5v6.5a7 7 0 0 0 3 5.8" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>'}</svg>`}
+function troFmt(s,v){return v==null?'nog niet gehaald':s.dec?nf(v,s.dec==2?2:1):String(Math.round(v))}
+function troToast(nw){
+ document.querySelectorAll('.tq').forEach(e=>e.remove());
+ const top=nw.reduce((a,b)=>b.i>a.i?b:a),el=document.createElement('div');el.className='tq';el.setAttribute('role','status');
+ el.innerHTML=`${trSvg(TRC[top.i])}<div><b>${nw.length>1?nw.length+' nieuwe trofeeën!':'Nieuwe trofee!'}</b><p>${esc(TRN[top.i]+' · '+top.s.u(top.s.t[top.i]))}</p>${nw.length>1?`<small style="display:block;color:#bbb;margin:-4px 0 8px">${esc(nw.filter(x=>x!==top).map(x=>TRN[x.i]+' · '+x.s.n).join(', '))}</small>`:''}<div class="tqb"><button class="y" data-a="tqgo">Bekijk prijzenkast</button><button class="n" data-a="tqx">Sluiten</button></div></div>`;
+ document.body.append(el);clearTimeout(troToast.t);troToast.t=setTimeout(()=>el.remove(),9000)}
+function renderKast(){
+ checkTro(true);const T=troState(),got=T.reduce((a,x)=>a+x.got.filter(Boolean).length,0);
+ const near=T.filter(x=>x.nx>=0&&x.pr>0).sort((a,b)=>b.pr-a.pr).slice(0,3);
+ $('#kastv').innerHTML=`<h2>Prijzenkast</h2><div class="ksum"><b>${got}</b><span>van de ${TROT} trofeeën ontgrendeld${got?'. Mooi verzameld!':'. Speel en train om je eerste trofee te winnen.'}</span></div>
+ <h3 class="sec">Toernooiprijzen</h3>${(L=>L.length?`<div class="tcups">${L.map(x=>`<div class="tcup" title="${esc(x.lbl+' · '+x.n+' spelers · winnaar '+x.winner)}">${trSvg(TRC[3-x.place])}<b>${x.place}e plaats</b><small>${x.n} spelers<br>${new Date(x.ts).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'})}</small></div>`).join('')}</div>`:'<p class="kicker" style="margin:0 0 26px">Nog geen toernooiprijzen. Speel een toernooi en zet hier je eerste beker neer.</p>')(TS.log.filter(x=>x.pid==troPid()&&x.place<=3).slice().reverse())}
+ ${near.length?`<h3 class="sec">Bijna binnen</h3><div class="near">${near.map(x=>`<div><small>${esc(x.s.n)} · ${TRN[x.nx]}</small><p>${esc(x.s.u(x.s.t[x.nx]))}</p><div class="kbar" role="progressbar" aria-valuenow="${Math.round(x.pr*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.round(x.pr*100)}%"></i></div><small style="margin:6px 0 0">Nu: ${esc(troFmt(x.s,x.v))}</small></div>`).join('')}</div>`:''}
+ <h3 class="sec">Alle doelen</h3><div class="shelves">${T.map(x=>{const n=x.got.filter(Boolean).length;
+  return`<div class="shelf"><h4>${esc(x.s.n)}<span>${n}/${x.s.t.length}</span></h4><div class="cups">${x.s.t.map((th,i)=>{const on=!!x.got[i],ts=x.got[i]>0?new Date(x.got[i]).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}):'';
+   return`<div class="cup${on?' on':''}${i==x.nx?' nx':''}" title="${esc(TRN[i]+': '+x.s.u(th)+(on?(ts?' · gewonnen op '+ts:' · gewonnen'):''))}">${trSvg(TRC[i],!on)}<small>${TRN[i]}</small></div>`}).join('')}</div>
+  ${x.nx>=0?`<p class="goal">Volgende doel (${TRN[x.nx]}): <b>${esc(x.s.u(x.s.t[x.nx]))}</b> <em>· nu ${esc(troFmt(x.s,x.v))}</em></p><div class="kbar"><i style="width:${Math.round(x.pr*100)}%"></i></div>`:`<p class="goal"><b>Alles gewonnen in deze reeks. Kampioen!</b></p>`}</div>`}).join('')}</div>`}
+function rsRef(){if(curTop()=='stats'){const y=scrollY;renderStats();scrollTo(0,y)}else reSet()}
+function hideMenu(){[['#hmenu','#hmb'],['#pmenu','#pmb']].forEach(([a,b])=>{const m=$(a);if(m&&!m.hidden){m.hidden=true;$(b).setAttribute('aria-expanded','false')}})}
+function rbRefresh(){if(!$('#modal').hidden&&SETMODE=='set')reSet();if(SETUP)renderSetup();else if(!G&&!PROG&&curTop()=='home')renderHome()}
 function exportData(){const cfg={...CFG};delete cfg.profiles;return JSON.stringify({app:'darttraining',v:1,exported:Date.now(),me:CFG.me,profiles:CFG.profiles,photos:PHOTOS,sessions:S,plog:PLOG,lineup:LINE,cfg})}
 async function doExport(){const m=$('#dmsg'),d=new Date(),fn=`Darttraining gegevens ${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}.json`;try{await saveFile(fn,exportData());if(m)m.textContent=`Gegevens opgeslagen: ${S.length} sessies, ${CFG.profiles.length} profielen.`}catch(e){if(m)m.textContent=saveErr(e)}}
 async function doImport(file){
@@ -2150,20 +2595,25 @@ function renderStart(){
  const icB='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0a0a0a"/><circle cx="32" cy="32" r="26" fill="none" stroke="#d62d2d" stroke-width="4"/><circle cx="32" cy="32" r="19" fill="#ece2c6"/><circle cx="32" cy="32" r="14" fill="none" stroke="#1d8f4a" stroke-width="4"/><circle cx="32" cy="32" r="6" fill="#1d8f4a"/><circle cx="32" cy="32" r="2.6" fill="#d62d2d"/></svg>';
  const icT='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="46" rx="8" fill="#0a0a0a"/><rect x="8" y="10" width="48" height="12" rx="6" fill="#ffc400"/>'+[0,1,2].map(i=>`<rect x="${14+i*14}" y="30" width="10" height="10" rx="3" fill="${i<n?'#1d8f4a':'#333'}"/>`).join('')+'<rect x="14" y="44" width="36" height="4" rx="2" fill="#333"/></svg>';
  const icV='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="52" height="48" rx="8" fill="#0a0a0a"/><polyline points="13,44 24,36 33,40 43,24 52,18" fill="none" stroke="#ffc400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="18" r="4" fill="#ffc400"/></svg>';
- $('#startv').innerHTML=`<button class="gear" data-a="set" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.2 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span>Instellingen</span></button><div class="hero"><p class="hi">${av(who,'')}${hr<12?'Goedemorgen':hr<18?'Goedemiddag':'Goedenavond'}${(()=>{const p=CFG.profiles.find(x=>x.n==who);const nm=p&&p.fn?p.fn:who;return nm!=ME?', '+esc(nm):''})()}</p><h2>Wat ga je doen?</h2>${busy}</div>
- <div class="tiles3">
-  <button class="t3" data-a="view:home">${icB}<h3>Wedstrijd</h3><p>501, 121, Tactics, Balletje balletje en meer. Alleen, met vrienden of tegen de robot.</p></button>
-  <button class="t3" data-a="view:train">${icT}<h3>Training</h3><p>${PRG.length} trainingen van 30 tot 60 minuten, en een weekschema van 3 trainingen.</p></button>
-  <button class="t3" data-a="view:stats">${icV}<h3>Voortgang</h3><p>Je resultaten per sessie, dag, week, maand en jaar, met trainingsadvies.</p></button>
- </div>`;
+ $('#startv').innerHTML=`<div class="hero"><p class="hi">${av(who,'')}${hr<12?'Goedemorgen':hr<18?'Goedemiddag':'Goedenavond'}${(()=>{const p=CFG.profiles.find(x=>x.n==who);const nm=p&&p.fn?p.fn:who;return nm!=ME?', '+esc(nm):''})()}</p><h2>Let's Play Darts</h2>${busy}</div>
+ ${(()=>{checkTro(true);const T=troState(),g=T.reduce((a,x)=>a+x.got.filter(Boolean).length,0),nx=T.filter(x=>x.nx>=0).sort((a,b)=>b.pr-a.pr)[0],top=Math.min(7,Math.max(0,...T.map(x=>x.got.filter(Boolean).length-1)));
+  const bar=(a,ic,t,d,x='')=>`<button class="sbar" data-a="${a}"><span class="sbi">${ic}</span><span class="sbt"><b>${t}</b><small>${d}</small></span>${x}<svg class="sbc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  return`<div class="sbars">
+  ${bar('view:train',icT,'Training',`${PRG.length} trainingen van 30 tot 60 minuten, en een weekschema van 3 trainingen.`)}
+  ${bar('view:home',icB,'Wedstrijd','501, 121, Tactics, Balletje balletje en meer. Alleen, met vrienden of tegen de robot.')}
+  ${bar('view:tour','<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="52" height="48" rx="8" fill="#0a0a0a"/><path d="M14 18h10v10h8M14 46h10V36h8M32 28v8h8v-4h10" fill="none" stroke="#ffc400" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="32" r="4" fill="#ffc400"/></svg>','Toernooi',TS.cur&&!TS.cur.done?(m=>m?`Bezig: ${m.third?'troostfinale':tRN(TS.cur,m.ri).toLowerCase()}. Ga verder met je toernooi.`:'Bezig. Ga verder met je toernooi.')(tMine(TS.cur)):'Knock-outtoernooi tegen fictieve tegenstanders op jouw niveau.')}
+  ${bar('view:stats',icV,'Voortgang','Je resultaten per sessie, dag, week, maand en jaar, met trainingsadvies.')}
+  ${bar('view:kast',trSvg(TRC[top],!g),'Prijzenkast',nx?'Volgende doel: '+esc(nx.s.u(nx.s.t[nx.nx])):'Alle trofeeën gewonnen!',`<span class="sbk"><b>${g}</b><small>van ${TROT}</small><i><em style="width:${Math.round(g/TROT*100)}%"></em></i></span>`)}
+ </div>`})()}`;
 }
 
 /* ---------- navigatie ---------- */
 let HIST=[],NOHIST=false;
-function curTop(){return!$('#startv').hidden?'start':!$('#statsv').hidden?'stats':!$('#trainv').hidden?'train':'home'}
+function curTop(){return!$('#startv').hidden?'start':!$('#statsv').hidden?'stats':!$('#trainv').hidden?'train':!$('#kastv').hidden?'kast':!$('#tourv').hidden?'tour':'home'}
 function updBack(){const b=$('#gob');if(!b)return;b.hidden=curTop()=='start';const s=sure=='back';b.classList.toggle('sure',s);$('#gobt').textContent=s?(G&&!G.done?'Potje stoppen? Tik nogmaals':'Training stoppen? Tik nogmaals'):'Terug'}
 function goBack(){
  const top=curTop();
+ if(top=='home'&&G&&G.M&&G.M.tour){if(!G.done&&sure!='back'){sure='back';return}sure=null;clearTimeout(botT);G=null;NOHIST=true;show('tour');NOHIST=false;return}
  if(top=='home'){
   if(G&&!G.done){if(sure!='back'){sure='back';return}sure=null;const k=G.drill;clearTimeout(botT);G=null;SETUP=needsSetup(k)?k:null;show('home');return}
   if(G){G=null;SETUP=null;show('home');return}
@@ -2175,22 +2625,22 @@ function goBack(){
 }
 function show(v){
  clearTimeout(botT);closeInfo();
- v=['stats','train','start'].includes(v)?v:'home';
+ v=['stats','train','start','kast','tour'].includes(v)?v:'home';
  {const from=curTop();if(!NOHIST&&from!=v){HIST.push(from);if(HIST.length>30)HIST.shift()}}
  view=v=='home'?(G?'play':'home'):v;
- document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a=='view:'+(v=='home'&&PROG?'train':v))));
- $('#stage').hidden=v!='home';$('#statsv').hidden=v!='stats';$('#trainv').hidden=v!='train';$('#startv').hidden=v!='start';
- if(v=='start')renderStart();else if(v=='stats'){statP=null;renderStats()}else if(v=='train')renderTrain();else if(G)renderPlay();else if(PROG)renderProgStep();else if(SETUP)renderSetup();else renderHome();
+ document.querySelectorAll('#hmenu button[data-a^="view:"]').forEach(b=>{if(b.dataset.a=='view:'+(v=='home'&&PROG?'train':v))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('#stage').hidden=v!='home';$('#statsv').hidden=v!='stats';$('#trainv').hidden=v!='train';$('#startv').hidden=v!='start';$('#kastv').hidden=v!='kast';$('#tourv').hidden=v!='tour';
+ if(v=='tour')renderTour();else if(v=='kast')renderKast();else if(v=='start')renderStart();else if(v=='stats'){statP=null;renderStats()}else if(v=='train')renderTrain();else if(G)renderPlay();else if(PROG)renderProgStep();else if(SETUP)renderSetup();else renderHome();
  updBack();
 }
-function refresh(){if(view=='start')renderStart();else if(view=='stats')renderStats();else if(view=='train')renderTrain();else if(!G&&!PROG&&!SETUP)renderHome()}
+function refresh(){if(view=='tour')renderTour();else if(view=='kast')renderKast();else if(view=='start')renderStart();else if(view=='stats')renderStats();else if(view=='train')renderTrain();else if(!G&&!PROG&&!SETUP)renderHome()}
 
 $('#modal').addEventListener('click',e=>{if(e.target.id=='modal')closeInfo()});
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const d=f.dataset.f;if(d=='pfsave')pfSubmit(f)});
 document.addEventListener('change',e=>{if(!e.target.matches)return;if(e.target.matches('input[data-ph]'))readPhoto(e.target.files[0]);if(e.target.matches('input[data-wah]')){WA.hand=e.target.value||null}if(e.target.matches('input[data-wav]')){const f=e.target.files[0];if(f)waStart('file',f)}if(e.target.matches('input[data-imp]')){doImport(e.target.files[0]);e.target.value=''}if(e.target.id=='rsel'){RPT.key=e.target.value;openReport()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a);updBack()});
+document.addEventListener('click',e=>{if(!e.target.closest('.hmenu')&&!e.target.closest('.hbtn'))hideMenu();const b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a);updBack()});
 $('#addf').addEventListener('submit',e=>{e.preventDefault();const i=$('#addn');if(addName(i.value)){i.value='';const n=$('#addn');if(n&&!n.closest('[hidden]'))n.focus()}});
-document.addEventListener('keydown',e=>{
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&(!$('#hmenu').hidden||!$('#pmenu').hidden)){const w=!$('#pmenu').hidden?'#pmb':'#hmb';hideMenu();$(w).focus();return}
  if(!$('#modal').hidden){if(e.key=='Escape')closeInfo();return}
  if((e.key=='Enter'||e.key==' ')&&e.target.matches&&e.target.matches('.drill')){e.preventDefault();act(e.target.dataset.a);return}
  if(!G||G.done||view!='play'||e.metaKey||e.altKey)return;
