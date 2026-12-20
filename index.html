@@ -2221,7 +2221,11 @@ connect();
 <button class="instbtn" id="instbtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg>Installeren</button>
 <script>
 /* PWA: offline werken en installeren */
-if('serviceWorker' in navigator&&location.protocol!='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+if('serviceWorker' in navigator&&location.protocol!='file:'){
+ const t0=Date.now(),had=!!navigator.serviceWorker.controller;let rl=false;
+ /* nieuwe versie binnen bij het openen: meteen verversen (niet midden in een potje) */
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&Date.now()-t0<15000){rl=true;location.reload()}});
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')r.update().catch(()=>{})})}).catch(()=>{})})}
 {let ip=null;const b=document.getElementById('instbtn');
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;b.hidden=false});
  b.addEventListener('click',async()=>{if(!ip)return;b.hidden=true;ip.prompt();try{await ip.userChoice}catch(e){}ip=null});

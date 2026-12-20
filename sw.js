@@ -1,6 +1,6 @@
 // Darttraining service worker: zorgt dat de app offline werkt.
 // Verhoog VERSION als je een nieuwe versie van de app online zet.
-const VERSION = 'darttraining-v2';
+const VERSION = 'darttraining-v3';
 const CORE = [
   './',
   './index.html',
@@ -17,7 +17,7 @@ const CORE = [
 const EXTERNAL = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -36,8 +36,11 @@ self.addEventListener('fetch', e => {
   // De app zelf: eerst online proberen (zodat updates binnenkomen), anders de bewaarde versie.
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
+      fetch(req, { cache: 'no-cache' })
+        .then(res => {
+          if (!res.ok) return caches.match('./index.html').then(hit => hit || res);
+          const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res;
+        })
         .catch(() => caches.match('./index.html'))
     );
     return;
