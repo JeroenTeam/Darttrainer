@@ -1,0 +1,21 @@
+# Geheimen: nooit op GitHub
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Persoonlijke gegevens en back-ups
+*backup*.json
+*back-up*.json
+
+# Overig
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

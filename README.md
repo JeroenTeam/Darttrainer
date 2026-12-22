@@ -33,3 +33,8 @@ Resultaten, profielen en foto's worden alleen bewaard op het apparaat zelf, in d
 | `favicon.ico`, `icons/` | iconen |
 
 **Nieuwe versie uitbrengen:** pas `index.html` aan en verhoog in `sw.js` het versienummer (`darttraining-v1` → `darttraining-v2`). Wie de app geïnstalleerd heeft, krijgt de update automatisch de volgende keer dat hij de app online opent.
+
+## Beveiliging
+
+- Zet nooit wachtwoorden, private keys of geheime API-sleutels in deze repository. Bewaar ze in een `.env`-bestand (staat in `.gitignore`) of, bij GitHub Actions, onder **Settings > Secrets and variables**.
+- `package.json` is een lijst van de gebruikte bibliotheken, zodat Dependabot kan waarschuwen bij een bekend lek. Bijwerken moet ook in de app zelf gebeuren, niet alleen in dat bestand.

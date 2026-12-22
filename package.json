@@ -1,0 +1,10 @@
+{
+  "name": "darttrainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Alleen een lijst van de gebruikte bibliotheken, zodat Dependabot waarschuwt bij een lek. De app zelf gebruikt dit bestand niet.",
+  "dependencies": {
+    "jspdf": "4.2.1",
+    "@mediapipe/pose": "0.5.1675469404"
+  }
+}
