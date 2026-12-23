@@ -29,6 +29,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.mrow.mwrap{flex-wrap:wrap;row-gap:8px}.mrow.mwrap>span{flex:1 1 100%}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -577,7 +578,7 @@ let S=[],G=null,view='home',DB=null,COL=null,sure=null,LINE=[ME],statP=null;
 const BLV=[20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100],DLV=[0,1,1.5,2,2.5,3,4,5,6,8,10,12,15,20];
 const LM='darttraining.match',LIM={games:[1,9],legs:[1,11],sets:[1,9]};
 let CFG={games:1,legs:3,sets:1,bot:60,bd:0,atc:'A',xu:'L',xt:'F',xn:3,xl:3};
-try{const m=JSON.parse(localStorage.getItem(LM));if(m){for(const x in LIM){const v=+m[x];if(v>=LIM[x][0]&&v<=LIM[x][1])CFG[x]=v}if([20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100].includes(+m.bot))CFG.bot=+m.bot;if(['A','S','D','T'].includes(m.atc))CFG.atc=m.atc;if(['S','D','W','M','Y'].includes(m.sp))CFG.sp=m.sp;if(m.waOff===true)CFG.waOff=true;if([5,10,15,20].includes(+m.cn))CFG.cn=+m.cn;if([1,2,3,5,7,10].includes(+m.bl))CFG.bl=+m.bl;if(['last','zero'].includes(m.br))CFG.br=m.br;if(['stay','down','reset'].includes(m.cf))CFG.cf=m.cf;if(['auto','A','S','D','T','U'].includes(m.wf))CFG.wf=m.wf;if(['Beginner','Gemiddeld','Gevorderd'].includes(m.wl))CFG.wl=m.wl;
+try{const m=JSON.parse(localStorage.getItem(LM));if(m){for(const x in LIM){const v=+m[x];if(v>=LIM[x][0]&&v<=LIM[x][1])CFG[x]=v}if([20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100].includes(+m.bot))CFG.bot=+m.bot;if(['A','S','D','T'].includes(m.atc))CFG.atc=m.atc;if(['S','D','W','M','Y'].includes(m.sp))CFG.sp=m.sp;if(m.waOff===true)CFG.waOff=true;if([3,5,10,15,20].includes(+m.cn))CFG.cn=+m.cn;if([0,126,130,135,140,150,160,170].includes(+m.ce))CFG.ce=+m.ce;if([1,2,3,5,7,10].includes(+m.bl))CFG.bl=+m.bl;if(['last','zero'].includes(m.br))CFG.br=m.br;if(['stay','down','reset'].includes(m.cf))CFG.cf=m.cf;if(['auto','A','S','D','T','U'].includes(m.wf))CFG.wf=m.wf;if(['Beginner','Gemiddeld','Gevorderd'].includes(m.wl))CFG.wl=m.wl;
  if(m.xu){if(['L','S'].includes(m.xu))CFG.xu=m.xu;if(['F','B'].includes(m.xt))CFG.xt=m.xt;const ok=v=>Number.isInteger(+v)&&+v>=1&&+v<=21&&(CFG.xt=='F'?+v<=11:+v%2==1);if(ok(m.xn))CFG.xn=+m.xn;if(ok(m.xl))CFG.xl=+m.xl}
  else if(CFG.sets>1){CFG.xu='S';CFG.xn=CFG.sets;CFG.xl=CFG.legs}else{CFG.xn=CFG.legs}if([0,1,1.5,2,2.5,3,4,5,6,8,10,12,15,20].includes(+m.bd))CFG.bd=+m.bd}}catch(e){}
 try{const m=JSON.parse(localStorage.getItem(LM));if(m&&m.rb&&typeof m.rb=='object'){CFG.rb={};for(const s of['Robot','Robot 2','Robot 3','Robot 4']){const r=m.rb[s];if(r&&BLV.includes(+r.avg)&&DLV.includes(+r.bd)&&+r.lvl>=1&&+r.lvl<=20)CFG.rb[s]={avg:+r.avg,bd:+r.bd,lvl:Math.round(+r.lvl),auto:r.auto!==false}}}
@@ -789,7 +790,7 @@ function renderSetup(){
  let s='';
  if(k=='atc')s+=`<div class="mrow"><span>Gooien op<small>Alleen dit vak telt als raak</small></span>${seg('atm',Object.keys(AML).map(m=>[m,AML[m]]),CFG.atc)}</div>`;
  if(k=='bal')s+=`<div class="mrow"><span>Levens per speler<small>De eerste die door zijn levens heen is, krijgt 1 joker (extra leven)</small></span>${seg('bl',[[1,'1'],[2,'2'],[3,'3'],[5,'5'],[7,'7'],[10,'10']],CFG.bl||3)}</div><div class="mrow"><span>Na een mislukte beurt<small>${(CFG.br||'last')=='last'?'De volgende moet over de zojuist gegooide score':'De volgende mag weer vrij gooien'}</small></span>${seg('br',[['last','Laatste score'],['zero','Opnieuw vrij']],CFG.br||'last')}</div>`;
- if(k=='c121')s+=`<div class="mrow"><span>Aantal pogingen<small>Elke poging is 3 beurten (9 pijlen)</small></span>${seg('cn',[[5,'5'],[10,'10'],[15,'15'],[20,'20']],CFG.cn||10)}</div><div class="mrow"><span>Bij mislukken<small>${{stay:'Je probeert dezelfde finish opnieuw',down:'Je gaat 1 omlaag (niet onder 121)',reset:'Je begint weer bij 121'}[CFG.cf||'stay']}</small></span>${seg('cf',[['stay','Blijven'],['down','1 terug'],['reset','Naar 121']],CFG.cf||'stay')}</div>`;
+ if(k=='c121')s+=`<div class="mrow"><span>Aantal pogingen<small>Elke poging is 3 beurten (9 pijlen)</small></span>${seg('cn',[[3,'3'],[5,'5'],[10,'10'],[15,'15'],[20,'20']],CFG.cn||10)}</div><div class="mrow mwrap"><span>Doorspelen tot<small>${CFG.ce?`Klaar zodra je ${CFG.ce} hebt uitgegooid (of als je pogingen op zijn)`:'Geen eindpunt: je speelt tot je pogingen op zijn'}</small></span>${seg('ce',[[0,'Geen'],[126,'126'],[130,'130'],[135,'135'],[140,'140'],[150,'150'],[160,'160'],[170,'170']],CFG.ce||0)}</div><div class="mrow"><span>Bij mislukken<small>${{stay:'Je probeert dezelfde finish opnieuw',down:'Je gaat 1 omlaag (niet onder 121)',reset:'Je begint weer bij 121'}[CFG.cf||'stay']}</small></span>${seg('cf',[['stay','Blijven'],['down','1 terug'],['reset','Naar 121']],CFG.cf||'stay')}</div>`;
  if(multi)s+=k=='x01'?x01HTML():stepper('games','Potjes om te winnen',`Eerste tot ${CFG.games} ${CFG.games==1?'potje':'potjes'} wint`);
  const bots=LINE.filter(isBot);let rs='';
  bots.forEach(b=>{const c=rbc(b),st=(f,val,dis1,dis2,lab)=>`<div class="step"><button data-a="rb:${b}:${f}:-1"${dis1?' disabled':''} aria-label="Minder">−</button><b>${lab}</b><button data-a="rb:${b}:${f}:1"${dis2?' disabled':''} aria-label="Meer">+</button></div>`;
@@ -817,7 +818,7 @@ function start(k,pl,opt){
  const multi=pl.length>1;
  const bp={};pl.forEach(n=>{if(isBot(n))bp[n]=botParams(n,k)});
  const x=k=='x01',su=CFG.xu=='S';
- const M={bp,cfg:opt.cfg||(k=='c121'?{n:CFG.cn||10,fail:CFG.cf||'stay'}:null),mode:k=='atc'?(opt.mode||CFG.atc):null,txt:x&&multi?fmt501():null,id:Date.now().toString(36)+'m',L:multi?(x?(su?need(CFG.xl):need(CFG.xn)):CFG.games):1,S:multi&&x&&su?need(CFG.xn):1,legs:pl.map(()=>0),sets:pl.map(()=>0),no:1,setNo:1,first:0,over:false};
+ const M={bp,cfg:opt.cfg||(k=='c121'?{n:CFG.cn||10,fail:CFG.cf||'stay',end:CFG.ce||0}:null),mode:k=='atc'?(opt.mode||CFG.atc):null,txt:x&&multi?fmt501():null,id:Date.now().toString(36)+'m',L:multi?(x?(su?need(CFG.xl):need(CFG.xn)):CFG.games):1,S:multi&&x&&su?need(CFG.xn):1,legs:pl.map(()=>0),sets:pl.map(()=>0),no:1,setNo:1,first:0,over:false};
  newGame(k,pl,M);
 }
 function newGame(k,pl,M){
@@ -1150,7 +1151,7 @@ function renderPlay(){
  const k=G.drill,c=G.P[G.p],t=T[c.i],multi=G.pl.length>1;
  let hl=null,h='',ov=null;
  const M=G.M,mt=isMatch(M);
- let top=`<div class="ph"><h2>${DR[k].n}</h2><span>${mt?(M.S>1?'Set '+M.setNo+' · ':'')+(k=='x01'?'Leg ':'Potje ')+M.no:k=='bal'?`${G.P.filter(q=>!q.done).length} van ${G.P.length} over`:k=='c121'?`poging ${Math.min(c.att+1,G.M.cfg.n)} / ${G.M.cfg.n}`:k=='x01'?c.turns.length+' beurten':k=='tac'?tcl(c)+' / 12 dicht':Math.min(c.i,21)+' / 21'}</span></div><div class="prog"><i style="width:${k=='bal'?G.outN/Math.max(1,G.P.length-1)*100:k=='c121'?c.att/G.M.cfg.n*100:k=='x01'?(501-c.rem)/501*100:k=='tac'?tcl(c)/12*100:c.i/21*100}%"></i></div>`
+ let top=`<div class="ph"><h2>${DR[k].n}</h2><span>${mt?(M.S>1?'Set '+M.setNo+' · ':'')+(k=='x01'?'Leg ':'Potje ')+M.no:k=='bal'?`${G.P.filter(q=>!q.done).length} van ${G.P.length} over`:k=='c121'?`poging ${Math.min(c.att+1,G.M.cfg.n)} / ${G.M.cfg.n}${G.M.cfg.end?' · tot '+G.M.cfg.end:''}`:k=='x01'?c.turns.length+' beurten':k=='tac'?tcl(c)+' / 12 dicht':Math.min(c.i,21)+' / 21'}</span></div><div class="prog"><i style="width:${k=='bal'?G.outN/Math.max(1,G.P.length-1)*100:k=='c121'?c.att/G.M.cfg.n*100:k=='x01'?(501-c.rem)/501*100:k=='tac'?tcl(c)/12*100:c.i/21*100}%"></i></div>`
   +(multi&&k!='tac'?`<p class="who">${esc(G.pl[G.p])} is aan de beurt</p>`:'');
  if(k=='atc'){
   const md=G.M.mode||'A';hl={n:t,ring:t==25?(md=='S'||md=='A'?'S':'D'):md=='A'?'S':md=='S'?'SB':md};
@@ -1355,7 +1356,8 @@ function act(a){
  if(c=='xn'){const[key,d]=v.split(':');if(key=='xn'||key=='xl'){const st=CFG.xt=='B'?2:1,hi=CFG.xt=='B'?21:11;CFG[key]=Math.max(1,Math.min(hi,CFG[key]+st*(+d)))}saveCfg();rerender();return}
  if(c=='bl'){if([1,2,3,5,7,10].includes(+v)){CFG.bl=+v;saveCfg();rerender()}return}
  if(c=='br'){if(['last','zero'].includes(v)){CFG.br=v;saveCfg();rerender()}return}
- if(c=='cn'){if([5,10,15,20].includes(+v)){CFG.cn=+v;saveCfg();rerender()}return}
+ if(c=='cn'){if([3,5,10,15,20].includes(+v)){CFG.cn=+v;saveCfg();rerender()}return}
+ if(c=='ce'){if([0,126,130,135,140,150,160,170].includes(+v)){CFG.ce=+v;saveCfg();rerender()}return}
  if(c=='cf'){if(['stay','down','reset'].includes(v)){CFG.cf=v;saveCfg();rerender()}return}
  if(c=='atm'){if(AML[v]){CFG.atc=v;saveCfg();rerender()}return}
  if(c=='sel'){const i=LINE.indexOf(v);if(i>=0){if(LINE.length>1)LINE.splice(i,1)}else if(LINE.length<MAXP&&(CFG.profiles.some(p=>p.n==v)||isBot(v)))LINE.push(v);saveLine();rerender();return}
@@ -1474,7 +1476,7 @@ function c121Turn(cp,v,fin,bust){
 function c121End(cp,ok){
  const cf=G.M.cfg,was=cp.tgt,nm=G.pl.length>1?G.pl[G.p]+': ':'';
  cp.hist.push({t:was,ok});
- if(ok){cp.ok++;cp.best=Math.max(cp.best,was);cp.tgt++;G.msg=`${nm}${was} uitgegooid! Volgende finish: ${cp.tgt}.`}
+ if(ok){cp.ok++;cp.best=Math.max(cp.best,was);cp.tgt++;G.msg=`${nm}${was} uitgegooid! Volgende finish: ${cp.tgt}.`;if(cf.end&&was>=cf.end){cp.att++;cp.rem=cp.tgt;cp.tt=0;cp.turns=[];cp.done=true;cp.goal=true;G.msg=`${nm}${was} uitgegooid: doel ${cf.end} gehaald!`;return}}
  else{cp.tgt=cf.fail=='reset'?121:cf.fail=='down'?Math.max(121,was-1):was;G.msg=`${nm}${was} niet gelukt in 9 pijlen.${cp.tgt!=was?' Terug naar '+cp.tgt+'.':' Nog een keer.'}`}
  cp.att++;cp.rem=cp.tgt;cp.tt=0;cp.turns=[];
  if(cp.att>=cf.n)cp.done=true;
@@ -2158,7 +2160,7 @@ const INFO={
   vs:'Alleen voor 2 of meer spelers. Je kunt ook tegen de robot spelen, met zijn 501-instellingen.',
   input:'Tik eerst aan wie de bull won. Daarna tik je per beurt de totale score in en druk je op <b>OK</b>, of kies je een snelle score.'},
  c121:{goal:'Leer finishen onder druk: gooi een finish uit binnen 9 pijlen en werk je steeds verder omhoog.',
-  steps:['Je begint op 121.','Je hebt 3 beurten (9 pijlen) om precies op 0 uit te komen, met je laatste pijl in een double of de bullseye.','Lukt het, dan is je volgende finish 1 hoger: 122, 123, enzovoort.','Lukt het niet, dan probeer je dezelfde finish opnieuw. In het instelscherm kun je ook kiezen voor 1 terug of terug naar 121.','Bust (onder 0, op 1, of 0 zonder double): die beurt telt niet, maar is wel een van je 3 beurten.'],
+  steps:['Je begint op 121.','Je hebt 3 beurten (9 pijlen) om precies op 0 uit te komen, met je laatste pijl in een double of de bullseye.','Lukt het, dan is je volgende finish 1 hoger: 122, 123, enzovoort.','Lukt het niet, dan probeer je dezelfde finish opnieuw. In het instelscherm kun je ook kiezen voor 1 terug of terug naar 121.','In het instelscherm kies je het aantal pogingen (3 tot 20) en eventueel tot welke finish je doorspeelt (vanaf 126). Haal je die finish, dan ben je klaar.','Bust (onder 0, op 1, of 0 zonder double): die beurt telt niet, maar is wel een van je 3 beurten.'],
   score:['Je score is de hoogste finish die je hebt uitgegooid.','Ook telt hoeveel van je pogingen gelukt zijn.','De app geeft bij elke rest een uitgooiroute en een paar alternatieven.'],
   ex:'Voorbeeld: op 121 gooi je eerst 60 (rest 61), dan T15 en D8. Uit in 2 beurten, dus je volgende finish is 122.',
   vs:'Iedereen werkt om de beurt zijn eigen finishes af. Wie de hoogste finish haalt, wint. Je kunt ook tegen de robot spelen, met zijn 501-instellingen.',
